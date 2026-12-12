@@ -821,6 +821,19 @@
     flex-wrap: wrap;
   }
 
+  .cheat-formula {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.55;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--r-ctrl);
+    padding: 12px;
+    color: var(--ink);
+    margin: 8px 0;
+    overflow-x: auto;
+  }
+
   .hide {
     display: none !important;
   }
@@ -976,6 +989,10 @@
     </button>
     <div class="topright">
       <div class="xp" id="xp"><strong>0</strong> XP</div>
+      <button class="btn btn-ghost" onclick="openCheatSheet()">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Cheat sheet</span>
+      </button>
       <button class="btn btn-ghost" onclick="openSearch()">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <span>Search</span>
@@ -1244,6 +1261,45 @@ let searchState = { q: "", topic: "all", status: "all" };
 
 function stripHtml(s) {
   return String(s).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+}
+
+const CHEAT_SHEET = [
+  { ti: 0, title: "Mixture constraints and probability", formula: "aL + bR = C\ncL + dR = D\nP(two drones, no repl.) = (L/N) × ((L−1)/(N−1))", note: "Scale both equations to eliminate one variable. On draws without replacement, reduce both numerator and denominator by 1." },
+  { ti: 1, title: "Differentiation and energy area", formula: "d/dx (axⁿ) = naxⁿ⁻¹\n∫ₐᵇ f(x) dx = F(b) − F(a)\nf_avg = (1 / (b − a)) ∫ₐᵇ f(x) dx", note: "Derivative gives instantaneous rate; definite integral gives accumulated area; divide by interval width for average value." },
+  { ti: 2, title: "Logic circuits and Boolean minimization", formula: "¬(A ∧ B) = ¬A ∨ ¬B\n¬(A ∨ B) = ¬A ∧ ¬B\nGroup adjacent 1s in powers of 2 (K-map)", note: "Build the truth table first, circle the largest valid rectangles of 1s (wrapping edges allowed), and apply De Morgan laws." },
+  { ti: 3, title: "Computability and Cantor diagonalization", formula: "Finite strings Σ*: countable (list by length)\nInfinite binary sequences {0,1}ᴺ: uncountable\nFlip diagonal bit: dₙ = 1 − bₙₙ", note: "The constructed sequence differs from row n at position n, so no list can contain every infinite sequence." },
+  { ti: 4, title: "Formal proofs and edge cases", formula: "Direct: assume P, derive Q\nContrapositive: ¬Q ⇒ ¬P\nInduction: P(base) ∧ (P(k) ⇒ P(k+1))", note: "Check small/edge cases (0, 1, negatives) early. Contrapositive is often cleaner for parity and divisibility proofs." },
+  { ti: 5, title: "Advanced counting and inclusion–exclusion", formula: "|A ∪ B| = |A| + |B| − |A ∩ B|\n|⋃ᵢ Aᵢ| = Σ|Aᵢ| − Σ|Aᵢ∩Aⱼ| + Σ|Aᵢ∩Aⱼ∩Aₖ| − …", note: "Count total strings, then subtract strings missing 1 required symbol, add back missing 2, and alternate signs." },
+  { ti: 6, title: "Recurrences and Master theorem", formula: "T(n) = aT(n/b) + g(n),  c = log_b(a)\ng(n) = O(n^(c−ε)) ⇒ Θ(nᶜ)\ng(n) = Θ(nᶜ) ⇒ Θ(nᶜ log n)", note: "Compare g(n) against n^(log_b a). If g(n) dominates polynomially and satisfies regularity, T(n) = Θ(g(n))." },
+  { ti: 7, title: "Generating functions and constraints", formula: "1 + x + x² + … = 1 / (1 − x)\n[xⁿ] (1 − x)⁻ᵏ = C(n + k − 1, k − 1)\nMultiply factors for independent choices", note: "Encode each depot's allowed counts as a polynomial/series, multiply them, and read the coefficient of xⁿ." }
+];
+
+function openCheatSheet() {
+  stopTimer();
+  mode = "cheatsheet";
+  app.innerHTML = `<div class="view-enter">
+    <div class="bar">
+      <div>
+        <div class="eyebrow" style="margin-bottom:4px">Last-minute revision</div>
+        <h2>Formula cheat sheet</h2>
+      </div>
+      <span class="muted">8 core topics</span>
+    </div>
+    <div class="grid">
+      ${CHEAT_SHEET.map(
+        (c) => `<article class="box" style="margin-bottom:0;display:flex;flex-direction:column;gap:8px">
+          <div class="topic-head">
+            <span class="tag">${String(c.ti + 1).padStart(2, "0")}</span>
+            <button class="btn btn-ghost" style="height:28px;padding:0 10px;font-size:12px" onclick="openTopic(${c.ti})">Open topic</button>
+          </div>
+          <div class="topic-title">${safe(c.title)}</div>
+          <pre class="cheat-formula">${safe(c.formula)}</pre>
+          <div class="topic-sub">${safe(c.note)}</div>
+        </article>`
+      ).join("")}
+    </div>
+  </div>`;
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function openSearch() {
