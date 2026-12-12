@@ -1,4 +1,4 @@
-const CACHE_NAME = "gandmari-maths-v2";
+const CACHE_NAME = "gandmari-maths-v3";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (event) => {

@@ -789,7 +789,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px 12px;
+    flex-wrap: wrap;
     margin-top: 20px;
     padding-top: 20px;
     border-top: 1px solid var(--line);
@@ -1122,6 +1123,9 @@
   }
 
   @media (max-width: 600px) {
+    .kbd {
+      display: none;
+    }
     .quizcard {
       padding: 20px;
     }
@@ -1137,6 +1141,12 @@
   @media (max-width: 400px) {
     .box {
       padding: 16px;
+    }
+    .quizcard {
+      padding: 16px;
+    }
+    .card-foot .btn {
+      padding: 0 12px;
     }
     .kmap-hdr {
       font-size: 10px;
