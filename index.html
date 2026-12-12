@@ -838,6 +838,35 @@
     margin-bottom: 4px;
   }
 
+  /* Quiz breakdown */
+  .breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 0 24px;
+    padding: 20px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+  }
+
+  .breakdown-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 96px 56px auto;
+    gap: 12px;
+    align-items: center;
+    font-size: 13px;
+  }
+
+  @media (max-width: 600px) {
+    .breakdown-row {
+      grid-template-columns: minmax(0, 1fr) 56px auto;
+    }
+    .breakdown-row .meter {
+      display: none;
+    }
+  }
+
   @media (max-width: 820px) {
     .filters {
       grid-template-columns: 1fr;
@@ -1012,6 +1041,7 @@ let lastQuizMode = { kind: "mixed", ti: 0 };
 let quizStartMs = 0;
 let quizDurationSec = 0;
 let quizElapsedSec = 0;
+let quizResults = [];
 let timerId = null;
 
 function stopTimer() {
@@ -1411,6 +1441,7 @@ function makeQuiz(items, title, durationSec = 0) {
   queue = items;
   qpos = 0;
   score = 0;
+  quizResults = [];
   mode = "quiz";
   reveal = false;
   quizTitle = title;
@@ -1420,6 +1451,15 @@ function makeQuiz(items, title, durationSec = 0) {
   timerId = setInterval(updateTimerEl, 1000);
   renderQuiz();
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function retryMissed() {
+  const missed = quizResults
+    .filter((r) => !r.correct)
+    .map((r) => ({ q: topics[r.ti].questions[r.qi], ti: r.ti, qi: r.qi }));
+  if (!missed.length) return;
+  lastQuizMode = { kind: "flagged", ti: 0 };
+  makeQuiz(missed, `Retry missed · ${missed.length} ${missed.length === 1 ? "question" : "questions"}`);
 }
 
 function renderQuiz() {
@@ -1433,6 +1473,32 @@ function renderQuiz() {
         : score >= queue.length * 0.7
         ? "Solid score. Revisit the questions flagged for review."
         : "Review the worked solutions, then try another run.";
+
+    const byTopic = new Map();
+    quizResults.forEach((r) => {
+      const cur = byTopic.get(r.ti) || { got: 0, total: 0 };
+      cur.total++;
+      if (r.correct) cur.got++;
+      byTopic.set(r.ti, cur);
+    });
+    const missedCount = quizResults.filter((r) => !r.correct).length;
+    const breakdownHtml = byTopic.size
+      ? `<div class="breakdown">
+          ${[...byTopic.entries()]
+            .sort((a, b) => a[1].got / a[1].total - b[1].got / b[1].total)
+            .map(([tIdx, st]) => {
+              const pct = Math.round((st.got / st.total) * 100);
+              return `<div class="breakdown-row">
+                <span>${tIdx + 1}. ${safe(topics[tIdx].title.slice(4))}</span>
+                <div class="meter"><i style="width:100%;transform:scaleX(${pct / 100})"></i></div>
+                <span class="num muted" style="text-align:right">${st.got} / ${st.total}</span>
+                <button class="btn btn-ghost" style="height:28px;padding:0 10px;font-size:12px" onclick="openTopic(${tIdx})">Study</button>
+              </div>`;
+            })
+            .join("")}
+        </div>`
+      : "";
+
     app.innerHTML = `<div class="view-enter">
       ${topicLinks()}
       <section class="complete-card">
@@ -1443,7 +1509,9 @@ function renderQuiz() {
           <span class="xp">Time <strong>${fmtTime(elapsed)}</strong></span>
           <span class="xp">Avg <strong>${avg}s</strong> / question</span>
         </div>
+        ${breakdownHtml}
         <div class="actions">
+          ${missedCount > 0 ? `<button class="btn btn-lg btn-warn" onclick="retryMissed()">${ICONS.rotate}<span>Retry ${missedCount} missed</span></button>` : ""}
           <button class="btn btn-lg btn-accent" onclick="replayQuiz()">${ICONS.rotate}<span>Run again</span></button>
           <button class="btn btn-lg btn-secondary" onclick="goHome()">Back to topics</button>
         </div>
@@ -1506,6 +1574,7 @@ function toggleQuizAnswer() {
 function quizMark(correct) {
   const item = queue[qpos];
   const key = item.ti + "-" + item.qi;
+  quizResults.push({ ti: item.ti, qi: item.qi, correct });
   if (correct) {
     score++;
     if (progress[key] !== "got") xp += 10;
