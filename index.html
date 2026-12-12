@@ -909,8 +909,14 @@
   </header>
   <main id="app"></main>
   <footer class="footer">
-    <span>Semester 1 Discrete Mathematics mock practice</span>
-    <span>Progress saved locally in this browser</span>
+    <span>Semester 1 Discrete Mathematics mock practice · saved locally</span>
+    <div class="row">
+      <span class="muted" id="data-status"></span>
+      <button class="btn btn-ghost" style="height:30px;padding:0 10px;font-size:12px" onclick="exportProgress()">Export</button>
+      <button class="btn btn-ghost" style="height:30px;padding:0 10px;font-size:12px" onclick="triggerImport()">Import</button>
+      <button class="btn btn-ghost" id="reset-btn" style="height:30px;padding:0 10px;font-size:12px" onclick="resetProgress()">Reset progress</button>
+      <input type="file" id="import-file" accept="application/json,.json" class="hide" onchange="importProgress(event)">
+    </div>
   </footer>
 </div>
 <script>
@@ -1530,6 +1536,81 @@ document.addEventListener("keydown", (e) => {
     else if (k === "f" && reveal) { e.preventDefault(); quizMark(false); }
   }
 });
+
+function setDataStatus(msg) {
+  const el = document.querySelector("#data-status");
+  if (!el) return;
+  el.textContent = msg;
+  setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 3500);
+}
+
+function exportProgress() {
+  const payload = JSON.stringify({ progress, xp, exportedAt: new Date().toISOString() }, null, 2);
+  const blob = new Blob([payload], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "gandmari-maths-progress.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  setDataStatus("Exported");
+}
+
+function triggerImport() {
+  const inp = document.querySelector("#import-file");
+  if (inp) inp.click();
+}
+
+function importProgress(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(String(reader.result));
+      if (!data || typeof data.progress !== "object" || Array.isArray(data.progress)) {
+        setDataStatus("Invalid backup file");
+        return;
+      }
+      progress = data.progress;
+      xp = Number.isFinite(Number(data.xp)) ? Math.max(0, Number(data.xp)) : 0;
+      save();
+      if (mode === "home") renderHome();
+      else if (mode === "topic") renderTopic();
+      else if (mode === "search") updateSearchResults();
+      setDataStatus("Imported");
+    } catch {
+      setDataStatus("Could not read file");
+    }
+    event.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+let resetArmed = false;
+let resetTimer = null;
+function resetProgress() {
+  const btn = document.querySelector("#reset-btn");
+  if (!resetArmed) {
+    resetArmed = true;
+    if (btn) btn.textContent = "Confirm reset";
+    resetTimer = setTimeout(() => {
+      resetArmed = false;
+      if (btn) btn.textContent = "Reset progress";
+    }, 4000);
+    return;
+  }
+  clearTimeout(resetTimer);
+  resetArmed = false;
+  if (btn) btn.textContent = "Reset progress";
+  progress = {};
+  xp = 0;
+  save();
+  if (mode === "home") renderHome();
+  else if (mode === "topic") renderTopic();
+  else if (mode === "search") updateSearchResults();
+  setDataStatus("Progress cleared");
+}
 
 renderHome();
 </script>
