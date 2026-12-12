@@ -1124,6 +1124,7 @@ function readStore(k, fallback) {
 }
 let progress = readStore("mq-progress", {});
 let awarded = readStore("mq-awarded", {});
+let srs = readStore("mq-srs", {});
 let xp = Number(readStore("mq-xp", 0));
 let mode = "home", ti = 0, qi = 0, reveal = false, queue = [], qpos = 0, score = 0;
 let quizTitle = "Quiz";
@@ -1171,9 +1172,48 @@ function save() {
   try {
     localStorage.setItem("mq-progress", JSON.stringify(progress));
     localStorage.setItem("mq-awarded", JSON.stringify(awarded));
+    localStorage.setItem("mq-srs", JSON.stringify(srs));
     localStorage.setItem("mq-xp", JSON.stringify(xp));
   } catch {}
   document.querySelector("#xp").innerHTML = `<strong>${xp}</strong> XP`;
+}
+
+function scheduleSrs(key, rating) {
+  const now = Date.now();
+  const prev = srs[key];
+  let mins = 10;
+  if (rating === "hard") mins = 1440;
+  else if (rating === "good") {
+    mins = prev && prev.rating === "good" ? Math.min(43200, prev.interval * 2) : 4320;
+  }
+  srs[key] = { interval: mins, due: now + mins * 60000, rating };
+}
+
+function dueCount() {
+  const now = Date.now();
+  return Object.keys(srs).filter((k) => srs[k] && srs[k].due <= now).length;
+}
+
+function startDueQuiz() {
+  const now = Date.now();
+  const items = [];
+  Object.keys(srs).forEach((k) => {
+    if (!srs[k] || srs[k].due > now) return;
+    const parts = k.split("-");
+    const i = Number(parts[0]), j = Number(parts[1]);
+    if (topics[i] && topics[i].questions[j]) {
+      items.push({ q: topics[i].questions[j], ti: i, qi: j });
+    }
+  });
+  if (!items.length) return;
+  lastQuizMode = { kind: "due", ti: 0 };
+  makeQuiz(items, `Due review · ${items.length} ${items.length === 1 ? "question" : "questions"}`);
+}
+
+function fmtInterval(mins) {
+  if (mins < 60) return `${mins}m`;
+  if (mins < 1440) return `${Math.round(mins / 60)}h`;
+  return `${Math.round(mins / 1440)}d`;
 }
 
 function awardXpOnce(key) {
@@ -1214,6 +1254,7 @@ function renderHome() {
   const totalQ = topics.reduce((a, t) => a + t.questions.length, 0);
   const completed = topics.reduce((a, _, i) => a + doneCount(i), 0);
   const flagged = retryCount();
+  const due = dueCount();
   const overallPct = totalQ ? Math.round((completed / totalQ) * 100) : 0;
 
   app.innerHTML = `<div class="view-enter">
@@ -1241,8 +1282,12 @@ function renderHome() {
           <div class="summary-row"><span>Topics</span><strong>${topics.length}</strong></div>
           <div class="summary-row"><span>Practice questions</span><strong>${totalQ}</strong></div>
           <div class="summary-row"><span>Flagged for review</span><strong>${flagged}</strong></div>
+          <div class="summary-row"><span>Due today (SRS)</span><strong>${due}</strong></div>
         </div>
-        ${flagged > 0 ? `<button class="btn btn-warn" style="width:100%" onclick="startFlagged()">${ICONS.rotate}<span>Review ${flagged} flagged</span></button>` : ""}
+        <div class="row">
+          ${due > 0 ? `<button class="btn btn-primary" style="flex:1" onclick="startDueQuiz()">${ICONS.clock}<span>Study ${due} due</span></button>` : ""}
+          ${flagged > 0 ? `<button class="btn btn-warn" style="flex:1" onclick="startFlagged()">${ICONS.rotate}<span>Review ${flagged} flagged</span></button>` : ""}
+        </div>
       </aside>
     </section>
 
@@ -1483,7 +1528,7 @@ function renderTopic() {
       </div>
       ${
         reveal
-          ? `<div class="reveal"><span class="reveal-label">Answer and working</span><div>${q.a}</div><p><strong>Why this works:</strong> ${q.e}</p></div>`
+          ? `<div class="reveal"><span class="reveal-label">Answer and working</span><div>${q.a}</div><p><strong>Why this works:</strong> ${q.e}</p><div class="row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><span class="muted" style="font-size:12px">Schedule next review:</span><button class="btn btn-ghost" style="height:28px;padding:0 10px;font-size:12px" onclick="rateSrs('again')">Again · 10m</button><button class="btn btn-ghost" style="height:28px;padding:0 10px;font-size:12px" onclick="rateSrs('hard')">Hard · 1d</button><button class="btn btn-ghost" style="height:28px;padding:0 10px;font-size:12px" onclick="rateSrs('good')">Good · ${srs[key] && srs[key].rating === 'good' ? fmtInterval(Math.min(43200, srs[key].interval * 2)) : '3d'}</button></div></div>`
           : ""
       }
       <div class="feedback" id="feedback"></div>
@@ -1509,13 +1554,37 @@ function moveQuestion(d) {
   document.querySelector(".quizcard").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+function rateSrs(rating) {
+  const key = ti + "-" + qi;
+  const total = topics[ti].questions.length;
+  scheduleSrs(key, rating);
+  if (rating === "again") {
+    progress[key] = "retry";
+  } else {
+    awardXpOnce(key);
+    progress[key] = "got";
+  }
+  save();
+  if (qi < total - 1) {
+    qi++;
+    reveal = false;
+    renderTopic();
+  } else {
+    renderTopic();
+    document.querySelector("#feedback").textContent =
+      `Scheduled (${fmtInterval(srs[key].interval)}). Revisit flagged items or take the topic quiz.`;
+  }
+}
+
 function markPractice(value) {
   const key = ti + "-" + qi;
   const total = topics[ti].questions.length;
   if (value === "got") {
     awardXpOnce(key);
+    scheduleSrs(key, "good");
     progress[key] = "got";
   } else if (value === "retry") {
+    scheduleSrs(key, "again");
     progress[key] = "retry";
   }
   save();
@@ -1569,6 +1638,7 @@ function startTimedMock() {
 function replayQuiz() {
   if (lastQuizMode.kind === "topic") startTopicQuiz(lastQuizMode.ti);
   else if (lastQuizMode.kind === "flagged") startFlagged();
+  else if (lastQuizMode.kind === "due") startDueQuiz();
   else if (lastQuizMode.kind === "timed") startTimedMock();
   else startMixed();
 }
@@ -1667,7 +1737,7 @@ function renderQuiz() {
     ${topicLinks()}
     <div class="bar">
       <div>
-        <div class="eyebrow" style="margin-bottom:4px">${lastQuizMode.kind === "topic" ? "Topic quiz" : lastQuizMode.kind === "flagged" ? "Flagged review" : lastQuizMode.kind === "timed" ? "Timed mock" : "Mixed quiz"}</div>
+        <div class="eyebrow" style="margin-bottom:4px">${lastQuizMode.kind === "topic" ? "Topic quiz" : lastQuizMode.kind === "flagged" ? "Flagged review" : lastQuizMode.kind === "due" ? "Spaced repetition" : lastQuizMode.kind === "timed" ? "Timed mock" : "Mixed quiz"}</div>
         <h2>${safe(quizTitle)}</h2>
       </div>
       <div class="row">
@@ -1715,8 +1785,10 @@ function quizMark(correct) {
   if (correct) {
     score++;
     awardXpOnce(key);
+    scheduleSrs(key, "good");
     progress[key] = "got";
   } else {
+    scheduleSrs(key, "again");
     progress[key] = "retry";
   }
   save();
@@ -1752,7 +1824,7 @@ function setDataStatus(msg) {
 }
 
 function exportProgress() {
-  const payload = JSON.stringify({ progress, awarded, xp, exportedAt: new Date().toISOString() }, null, 2);
+  const payload = JSON.stringify({ progress, awarded, srs, xp, exportedAt: new Date().toISOString() }, null, 2);
   const blob = new Blob([payload], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -1781,6 +1853,7 @@ function importProgress(event) {
       }
       progress = data.progress;
       awarded = data.awarded && typeof data.awarded === "object" && !Array.isArray(data.awarded) ? data.awarded : {};
+      srs = data.srs && typeof data.srs === "object" && !Array.isArray(data.srs) ? data.srs : {};
       xp = Number.isFinite(Number(data.xp)) ? Math.max(0, Number(data.xp)) : 0;
       save();
       if (mode === "home") renderHome();
@@ -1813,6 +1886,7 @@ function resetProgress() {
   if (btn) btn.textContent = "Reset progress";
   progress = {};
   awarded = {};
+  srs = {};
   xp = 0;
   save();
   if (mode === "home") renderHome();
