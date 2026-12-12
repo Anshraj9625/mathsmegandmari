@@ -1339,6 +1339,7 @@ function renderHome() {
         <p class="hero-desc">Eight mock-test concepts, short lessons, worked solutions and 160 practice questions. Try each problem on paper before revealing the working.</p>
         <div class="actions">
           <button class="btn btn-lg btn-accent" onclick="startMixed()">${ICONS.shuffle}<span>Start mixed quiz</span></button>
+          <button class="btn btn-lg btn-secondary" onclick="startMockPaper()">${ICONS.fileText}<span>Mock paper (8Q)</span></button>
           <button class="btn btn-lg btn-secondary" onclick="startTimedMock()">${ICONS.clock}<span>Timed mock (15m)</span></button>
           <button class="btn btn-lg btn-ghost" onclick="openTopic(0)">${ICONS.play}<span>Start topic 1</span></button>
         </div>
@@ -1820,11 +1821,54 @@ function startTimedMock() {
   makeQuiz(all.slice(0, 10), "Timed mock · 10 questions", 900);
 }
 
+function startMockPaper() {
+  lastQuizMode = { kind: "paper", ti: 0 };
+  const items = topics.map((t, i) => {
+    const j = Math.floor(Math.random() * t.questions.length);
+    return { q: t.questions[j], ti: i, qi: j };
+  });
+  makeQuiz(items, "Mock paper · 8 questions (1 per topic)", 1200);
+}
+
+function copyQuizResult() {
+  const elapsed = quizElapsedSec || Math.max(1, Math.floor((Date.now() - quizStartMs) / 1000));
+  const avg = queue.length ? Math.round(elapsed / queue.length) : 0;
+  const byTopic = new Map();
+  quizResults.forEach((r) => {
+    const cur = byTopic.get(r.ti) || { got: 0, total: 0 };
+    cur.total++;
+    if (r.correct) cur.got++;
+    byTopic.set(r.ti, cur);
+  });
+  const lines = [
+    `GANDMARI MATHS — ${quizTitle}`,
+    `Score: ${score} / ${queue.length} | Time: ${fmtTime(elapsed)} | Avg: ${avg}s/q`,
+    ""
+  ];
+  [...byTopic.entries()].forEach(([tIdx, st]) => {
+    lines.push(`${tIdx + 1}. ${topics[tIdx].title.slice(4)}: ${st.got}/${st.total}`);
+  });
+  const text = lines.join("\n");
+  const btn = document.querySelector("#copy-result-btn");
+  const done = () => { if (btn) { btn.textContent = "Copied"; setTimeout(() => { btn.textContent = "Copy summary"; }, 2000); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => {});
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch {}
+    ta.remove();
+  }
+}
+
 function replayQuiz() {
   if (lastQuizMode.kind === "topic") startTopicQuiz(lastQuizMode.ti);
   else if (lastQuizMode.kind === "flagged") startFlagged();
   else if (lastQuizMode.kind === "due") startDueQuiz();
   else if (lastQuizMode.kind === "timed") startTimedMock();
+  else if (lastQuizMode.kind === "paper") startMockPaper();
   else startMixed();
 }
 
@@ -1905,7 +1949,8 @@ function renderQuiz() {
         <div class="actions">
           ${missedCount > 0 ? `<button class="btn btn-lg btn-warn" onclick="retryMissed()">${ICONS.rotate}<span>Retry ${missedCount} missed</span></button>` : ""}
           <button class="btn btn-lg btn-accent" onclick="replayQuiz()">${ICONS.rotate}<span>Run again</span></button>
-          <button class="btn btn-lg btn-secondary" onclick="goHome()">Back to topics</button>
+          <button class="btn btn-lg btn-secondary" id="copy-result-btn" onclick="copyQuizResult()">Copy summary</button>
+          <button class="btn btn-lg btn-ghost" onclick="goHome()">Back to topics</button>
         </div>
       </section>
     </div>`;
@@ -1922,7 +1967,7 @@ function renderQuiz() {
     ${topicLinks()}
     <div class="bar">
       <div>
-        <div class="eyebrow" style="margin-bottom:4px">${lastQuizMode.kind === "topic" ? "Topic quiz" : lastQuizMode.kind === "flagged" ? "Flagged review" : lastQuizMode.kind === "due" ? "Spaced repetition" : lastQuizMode.kind === "timed" ? "Timed mock" : "Mixed quiz"}</div>
+        <div class="eyebrow" style="margin-bottom:4px">${lastQuizMode.kind === "topic" ? "Topic quiz" : lastQuizMode.kind === "flagged" ? "Flagged review" : lastQuizMode.kind === "due" ? "Spaced repetition" : lastQuizMode.kind === "timed" ? "Timed mock" : lastQuizMode.kind === "paper" ? "Mock paper" : "Mixed quiz"}</div>
         <h2>${safe(quizTitle)}</h2>
       </div>
       <div class="row">
