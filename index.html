@@ -156,7 +156,8 @@
 
   /* Header */
   .top {
-    height: 64px;
+    min-height: 64px;
+    padding: 12px 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -176,6 +177,8 @@
     background: none;
     border: 0;
     padding: 0;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .brand-mark {
@@ -602,6 +605,8 @@
     border-radius: var(--r-card);
     padding: 20px 24px;
     margin-bottom: 16px;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .lesson {
@@ -847,6 +852,14 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .kmap-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
   }
 
   .kmap-grid {
@@ -861,14 +874,15 @@
     align-items: center;
     justify-content: center;
     height: 32px;
-    min-width: 56px;
-    font-size: 12px;
+    min-width: 44px;
+    font-size: 11px;
     color: var(--muted);
+    white-space: nowrap;
   }
 
   .kmap-cell {
     height: 44px;
-    min-width: 56px;
+    min-width: 44px;
     border-radius: var(--r-ctrl);
     border: 1px solid var(--line);
     background: var(--bg);
@@ -1085,12 +1099,12 @@
     }
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 720px) {
     .shell {
       padding: 0 16px 48px;
     }
     .top {
-      height: auto;
+      min-height: 0;
       padding: 12px 0;
       flex-direction: column;
       align-items: stretch;
@@ -1105,6 +1119,9 @@
       padding: 0 10px;
       font-size: 13px;
     }
+  }
+
+  @media (max-width: 600px) {
     .quizcard {
       padding: 20px;
     }
@@ -1114,6 +1131,21 @@
     }
     .actions .btn {
       flex: 1;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .box {
+      padding: 16px;
+    }
+    .kmap-hdr {
+      font-size: 10px;
+      min-width: 38px;
+    }
+    .kmap-cell {
+      height: 40px;
+      min-width: 38px;
+      font-size: 13px;
     }
   }
 
@@ -1665,7 +1697,7 @@ function buildKmapInner() {
   const colBits = is2 ? [0, 1] : [0, 1, 3, 2];
   const cells = is2 ? kmapCells2 : kmapCells3;
   const expr = kmapExpression();
-  const gridCols = `56px repeat(${cols.length}, minmax(56px, 68px))`;
+  const gridCols = `minmax(42px, 56px) repeat(${cols.length}, minmax(42px, 68px))`;
 
   let grid = `<div class="kmap-grid" style="grid-template-columns:${gridCols}">`;
   grid += `<div class="kmap-hdr">${is2 ? "A \\ B" : "A \\ BC"}</div>`;
@@ -1691,7 +1723,7 @@ function buildKmapInner() {
         <button type="button" class="btn btn-ghost" style="height:28px;padding:0 10px;font-size:12px" onclick="kmapAction('clear')">Clear</button>
       </div>
     </div>
-    <div style="overflow-x:auto">${grid}</div>
+    <div class="kmap-scroll">${grid}</div>
     <div class="kmap-out">
       <div><strong>Σm:</strong> ${expr.minterms.length ? "(" + expr.minterms.join(", ") + ")" : "∅"}</div>
       <div style="margin-top:4px"><strong>F =</strong> ${expr.sop}</div>
