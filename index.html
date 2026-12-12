@@ -837,6 +837,79 @@
     overflow-x: auto;
   }
 
+  /* K-map helper */
+  .kmap-wrap {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .kmap-grid {
+    display: inline-grid;
+    gap: 4px;
+    width: fit-content;
+    font-family: var(--font-mono);
+  }
+
+  .kmap-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    min-width: 56px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .kmap-cell {
+    height: 44px;
+    min-width: 56px;
+    border-radius: var(--r-ctrl);
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-2);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+  }
+
+  .kmap-cell:hover {
+    border-color: var(--line-strong);
+  }
+
+  .kmap-cell.on {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .kmap-cell small {
+    position: absolute;
+    top: 3px;
+    left: 6px;
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .kmap-out {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--r-ctrl);
+    padding: 10px 12px;
+    color: var(--ink);
+  }
+
   .hide {
     display: none !important;
   }
@@ -1465,6 +1538,116 @@ function topicLinks() {
     .join("")}</nav>`;
 }
 
+let kmapVars = 3; // 2 (2x2) or 3 (2x4)
+let kmapCells2 = [0, 1, 1, 1];
+let kmapCells3 = [0, 1, 1, 0, 0, 1, 1, 1]; // indexed by minterm 0..7
+
+function kmapSetVars(n) {
+  kmapVars = n;
+  const el = document.querySelector("#kmap-panel");
+  if (el) el.innerHTML = buildKmapInner();
+}
+
+function kmapToggle(m) {
+  if (kmapVars === 2) kmapCells2[m] = kmapCells2[m] ? 0 : 1;
+  else kmapCells3[m] = kmapCells3[m] ? 0 : 1;
+  const el = document.querySelector("#kmap-panel");
+  if (el) el.innerHTML = buildKmapInner();
+}
+
+function kmapAction(act) {
+  const arr = kmapVars === 2 ? kmapCells2 : kmapCells3;
+  for (let i = 0; i < arr.length; i++) {
+    if (act === "clear") arr[i] = 0;
+    else if (act === "invert") arr[i] = arr[i] ? 0 : 1;
+    else if (act === "example") arr[i] = kmapVars === 2 ? [0, 1, 1, 1][i] : [0, 1, 1, 0, 0, 1, 1, 1][i];
+  }
+  const el = document.querySelector("#kmap-panel");
+  if (el) el.innerHTML = buildKmapInner();
+}
+
+function kmapExpression() {
+  if (kmapVars === 2) {
+    const c = kmapCells2;
+    const minterms = [];
+    for (let i = 0; i < 4; i++) if (c[i]) minterms.push(i);
+    if (minterms.length === 0) return { minterms, sop: "0" };
+    if (minterms.length === 4) return { minterms, sop: "1" };
+    const terms = [];
+    if (c[0] && c[1]) terms.push("A′");
+    if (c[2] && c[3]) terms.push("A");
+    if (c[0] && c[2]) terms.push("B′");
+    if (c[1] && c[3]) terms.push("B");
+    if (!terms.length) {
+      const names = ["A′B′", "A′B", "AB′", "AB"];
+      minterms.forEach((m) => terms.push(names[m]));
+    } else {
+      // cover any lone 1 not covered by a pair
+      const covered = new Set();
+      if (c[0] && c[1]) { covered.add(0); covered.add(1); }
+      if (c[2] && c[3]) { covered.add(2); covered.add(3); }
+      if (c[0] && c[2]) { covered.add(0); covered.add(2); }
+      if (c[1] && c[3]) { covered.add(1); covered.add(3); }
+      const names = ["A′B′", "A′B", "AB′", "AB"];
+      minterms.forEach((m) => { if (!covered.has(m)) terms.push(names[m]); });
+    }
+    return { minterms, sop: terms.join(" + ") };
+  }
+  const c = kmapCells3;
+  const minterms = [];
+  for (let i = 0; i < 8; i++) if (c[i]) minterms.push(i);
+  if (minterms.length === 0) return { minterms, sop: "0" };
+  if (minterms.length === 8) return { minterms, sop: "1" };
+  const names = ["A′B′C′", "A′B′C", "A′BC′", "A′BC", "AB′C′", "AB′C", "ABC′", "ABC"];
+  return { minterms, sop: minterms.map((m) => names[m]).join(" + ") };
+}
+
+function buildKmapInner() {
+  const is2 = kmapVars === 2;
+  const cols = is2 ? ["B=0", "B=1"] : ["BC=00", "BC=01", "BC=11", "BC=10"];
+  const colBits = is2 ? [0, 1] : [0, 1, 3, 2];
+  const cells = is2 ? kmapCells2 : kmapCells3;
+  const expr = kmapExpression();
+  const gridCols = `56px repeat(${cols.length}, minmax(56px, 68px))`;
+
+  let grid = `<div class="kmap-grid" style="grid-template-columns:${gridCols}">`;
+  grid += `<div class="kmap-hdr">${is2 ? "A \\ B" : "A \\ BC"}</div>`;
+  cols.forEach((lbl) => { grid += `<div class="kmap-hdr">${lbl}</div>`; });
+  for (let a = 0; a < 2; a++) {
+    grid += `<div class="kmap-hdr">A=${a}</div>`;
+    colBits.forEach((cb) => {
+      const m = is2 ? a * 2 + cb : a * 4 + cb;
+      const v = cells[m];
+      grid += `<button type="button" class="kmap-cell ${v ? "on" : ""}" onclick="kmapToggle(${m})" aria-label="Minterm ${m} value ${v}"><small>m${m}</small>${v}</button>`;
+    });
+  }
+  grid += `</div>`;
+
+  return `<div class="row" style="justify-content:space-between">
+      <div class="row">
+        <button type="button" class="btn ${is2 ? "btn-secondary" : "btn-ghost"}" style="height:28px;padding:0 10px;font-size:12px" onclick="kmapSetVars(2)">2 variables (2×2)</button>
+        <button type="button" class="btn ${!is2 ? "btn-secondary" : "btn-ghost"}" style="height:28px;padding:0 10px;font-size:12px" onclick="kmapSetVars(3)">3 variables (2×4)</button>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-ghost" style="height:28px;padding:0 10px;font-size:12px" onclick="kmapAction('example')">Example</button>
+        <button type="button" class="btn btn-ghost" style="height:28px;padding:0 10px;font-size:12px" onclick="kmapAction('invert')">Invert</button>
+        <button type="button" class="btn btn-ghost" style="height:28px;padding:0 10px;font-size:12px" onclick="kmapAction('clear')">Clear</button>
+      </div>
+    </div>
+    <div style="overflow-x:auto">${grid}</div>
+    <div class="kmap-out">
+      <div><strong>Σm:</strong> ${expr.minterms.length ? "(" + expr.minterms.join(", ") + ")" : "∅"}</div>
+      <div style="margin-top:4px"><strong>F =</strong> ${expr.sop}</div>
+    </div>`;
+}
+
+function renderKmapBox() {
+  return `<details class="box mock">
+    <summary>${ICONS.target}<span>Interactive K-map helper (click cells to toggle 0 / 1)</span></summary>
+    <div class="kmap-wrap" id="kmap-panel">${buildKmapInner()}</div>
+  </details>`;
+}
+
 function renderTopic() {
   const t = topics[ti];
   const q = t.questions[qi];
@@ -1492,6 +1675,8 @@ function renderTopic() {
       <summary>${ICONS.fileText}<span>Worked solution to mock question ${ti + 1}</span></summary>
       <div class="answer">${t.mock}</div>
     </details>
+
+    ${ti === 2 ? renderKmapBox() : ""}
 
     <div class="bar" style="margin-top:32px">
       <h2>Practice</h2>
