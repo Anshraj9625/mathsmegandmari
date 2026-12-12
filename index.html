@@ -911,7 +911,8 @@ const ICONS = {
   fileText: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
   target: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`,
   arrowLeft: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>`,
-  arrowRight: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`
+  arrowRight: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`,
+  clock: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`
 };
 
 const app = document.querySelector("#app");
@@ -928,6 +929,43 @@ let xp = Number(readStore("mq-xp", 0));
 let mode = "home", ti = 0, qi = 0, reveal = false, queue = [], qpos = 0, score = 0;
 let quizTitle = "Quiz";
 let lastQuizMode = { kind: "mixed", ti: 0 };
+let quizStartMs = 0;
+let quizDurationSec = 0;
+let quizElapsedSec = 0;
+let timerId = null;
+
+function stopTimer() {
+  if (timerId) {
+    clearInterval(timerId);
+    timerId = null;
+  }
+}
+
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+}
+
+function updateTimerEl() {
+  const el = document.querySelector("#quiz-timer");
+  if (!el) return;
+  const elapsed = Math.floor((Date.now() - quizStartMs) / 1000);
+  if (quizDurationSec > 0) {
+    const rem = Math.max(0, quizDurationSec - elapsed);
+    el.textContent = fmtTime(rem);
+    el.style.color = rem <= 120 ? "var(--warn)" : "";
+    if (rem === 0) {
+      stopTimer();
+      quizElapsedSec = quizDurationSec;
+      qpos = queue.length;
+      renderQuiz();
+    }
+  } else {
+    el.textContent = fmtTime(elapsed);
+  }
+}
 
 function save() {
   try {
@@ -956,6 +994,7 @@ function retryCount() {
 }
 
 function goHome() {
+  stopTimer();
   mode = "home";
   renderHome();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -978,7 +1017,8 @@ function renderHome() {
         <p class="hero-desc">Eight mock-test concepts, short lessons, worked solutions and 160 practice questions. Try each problem on paper before revealing the working.</p>
         <div class="actions">
           <button class="btn btn-lg btn-accent" onclick="startMixed()">${ICONS.shuffle}<span>Start mixed quiz</span></button>
-          <button class="btn btn-lg btn-secondary" onclick="openTopic(0)">${ICONS.play}<span>Start topic 1</span></button>
+          <button class="btn btn-lg btn-secondary" onclick="startTimedMock()">${ICONS.clock}<span>Timed mock (15m)</span></button>
+          <button class="btn btn-lg btn-ghost" onclick="openTopic(0)">${ICONS.play}<span>Start topic 1</span></button>
         </div>
       </div>
       <aside class="summary-panel" aria-label="Overall progress">
@@ -1028,6 +1068,7 @@ function renderHome() {
 }
 
 function openTopic(i) {
+  stopTimer();
   ti = i;
   qi = 0;
   reveal = false;
@@ -1189,25 +1230,42 @@ function startFlagged() {
   makeQuiz(flagged, `Flagged review · ${flagged.length} ${flagged.length === 1 ? "question" : "questions"}`);
 }
 
+function startTimedMock() {
+  lastQuizMode = { kind: "timed", ti: 0 };
+  const all = [];
+  topics.forEach((t, i) => t.questions.forEach((q, j) => all.push({ q, ti: i, qi: j })));
+  all.sort(() => Math.random() - 0.5);
+  makeQuiz(all.slice(0, 10), "Timed mock · 10 questions", 900);
+}
+
 function replayQuiz() {
   if (lastQuizMode.kind === "topic") startTopicQuiz(lastQuizMode.ti);
   else if (lastQuizMode.kind === "flagged") startFlagged();
+  else if (lastQuizMode.kind === "timed") startTimedMock();
   else startMixed();
 }
 
-function makeQuiz(items, title) {
+function makeQuiz(items, title, durationSec = 0) {
+  stopTimer();
   queue = items;
   qpos = 0;
   score = 0;
   mode = "quiz";
   reveal = false;
   quizTitle = title;
+  quizDurationSec = durationSec;
+  quizStartMs = Date.now();
+  quizElapsedSec = 0;
+  timerId = setInterval(updateTimerEl, 1000);
   renderQuiz();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function renderQuiz() {
   if (qpos >= queue.length) {
+    stopTimer();
+    const elapsed = quizElapsedSec || Math.max(1, Math.floor((Date.now() - quizStartMs) / 1000));
+    const avg = queue.length ? Math.round(elapsed / queue.length) : 0;
     const msg =
       score === queue.length
         ? "All questions answered correctly on this run."
@@ -1220,6 +1278,10 @@ function renderQuiz() {
         <div class="eyebrow">Quiz complete · ${safe(quizTitle)}</div>
         <h1 class="num">${score} / ${queue.length} correct</h1>
         <p>${msg}</p>
+        <div class="row" style="margin-bottom:24px">
+          <span class="xp">Time <strong>${fmtTime(elapsed)}</strong></span>
+          <span class="xp">Avg <strong>${avg}s</strong> / question</span>
+        </div>
         <div class="actions">
           <button class="btn btn-lg btn-accent" onclick="replayQuiz()">${ICONS.rotate}<span>Run again</span></button>
           <button class="btn btn-lg btn-secondary" onclick="goHome()">Back to topics</button>
@@ -1232,15 +1294,20 @@ function renderQuiz() {
   const item = queue[qpos];
   const q = item.q;
   const pct = queue.length ? Math.round((qpos / queue.length) * 100) : 0;
+  const elapsed = Math.floor((Date.now() - quizStartMs) / 1000);
+  const initialTimer = quizDurationSec > 0 ? fmtTime(quizDurationSec - elapsed) : fmtTime(elapsed);
 
   app.innerHTML = `<div class="view-enter">
     ${topicLinks()}
     <div class="bar">
       <div>
-        <div class="eyebrow" style="margin-bottom:4px">${lastQuizMode.kind === "topic" ? "Topic quiz" : lastQuizMode.kind === "flagged" ? "Flagged review" : "Mixed quiz"}</div>
+        <div class="eyebrow" style="margin-bottom:4px">${lastQuizMode.kind === "topic" ? "Topic quiz" : lastQuizMode.kind === "flagged" ? "Flagged review" : lastQuizMode.kind === "timed" ? "Timed mock" : "Mixed quiz"}</div>
         <h2>${safe(quizTitle)}</h2>
       </div>
-      <span class="xp">Score <strong>${score}</strong></span>
+      <div class="row">
+        <span class="xp">${ICONS.clock} <strong id="quiz-timer">${initialTimer}</strong></span>
+        <span class="xp">Score <strong>${score}</strong></span>
+      </div>
     </div>
     <div class="meter" style="margin-bottom:16px"><i style="width:100%;transform:scaleX(${pct / 100})"></i></div>
     <section class="quizcard">
