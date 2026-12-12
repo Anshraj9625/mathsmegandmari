@@ -1,8 +1,835 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111c2e"><title>GANDMARI MATHS</title><style>
-:root{--bg:#101827;--panel:#182438;--panel2:#202f47;--line:#30415a;--ink:#f5f7fc;--muted:#aab7c9;--mint:#7be0c3;--sun:#ffd166;--pink:#ff8b9a;--blue:#8bb7ff;--r:20px}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#25405b 0,transparent 45%),var(--bg);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,"Segoe UI",sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}.shell{max-width:1220px;margin:auto;padding:22px 24px 70px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{font-weight:900;letter-spacing:.04em}.brand span{color:var(--mint)}.topright{display:flex;gap:10px;align-items:center}.xp{background:#283c50;border:1px solid #40536a;border-radius:99px;padding:8px 13px;font-weight:800;color:var(--sun)}.ghost,.primary,.secondary,.good,.retry{border:0;border-radius:12px;padding:11px 16px;font-weight:800;transition:.18s transform,.18s filter}.ghost{background:#26354a}.primary{background:var(--mint);color:#102429}.secondary{background:#314663}.good{background:#b7f2d1;color:#123829}.retry{background:#ffe0a3;color:#3b2b08}.ghost:hover,.primary:hover,.secondary:hover,.good:hover,.retry:hover{transform:translateY(-2px);filter:brightness(1.05)}.hero{background:linear-gradient(115deg,#204449,#25405c 60%,#443457);border:1px solid #496579;border-radius:28px;padding:clamp(24px,5vw,48px);position:relative;overflow:hidden;margin-bottom:22px}.hero:after{content:"∑";font:250px Georgia;position:absolute;right:7%;top:-95px;color:#ffffff0c}.eyebrow{text-transform:uppercase;letter-spacing:.15em;color:var(--mint);font-size:12px;font-weight:900}.hero h1{font:600 clamp(36px,6vw,64px)/1.02 Georgia,serif;margin:12px 0;max-width:720px}.hero p{color:#d3e1ea;max-width:700px}.quote{font:italic 20px/1.45 Georgia,serif;color:var(--sun);max-width:820px;margin:16px 0 20px}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.stat{border:1px solid #607486;background:#ffffff10;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:700}.actions{display:flex;gap:10px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.topic-card,.box{background:linear-gradient(155deg,#1a293d,#182438);border:1px solid var(--line);border-radius:var(--r);padding:20px}.topic-card{cursor:pointer;transition:.2s transform,.2s border-color}.topic-card:hover{transform:translateY(-3px);border-color:var(--mint)}.topic-title{font:600 22px Georgia,serif;margin:8px 0}.muted{color:var(--muted)}.tag{display:inline-block;color:var(--mint);font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.12em}.meter{height:9px;background:#0d1624;border-radius:9px;overflow:hidden;margin:14px 0 8px}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--blue));border-radius:9px}.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 12px}.bar h2{font:600 30px Georgia,serif;margin:0}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.lesson{border-left:4px solid var(--mint)}.lesson h3,.box h3{font:600 21px Georgia,serif;margin:0 0 12px}.mock{margin:14px 0}.mock summary{cursor:pointer;font-weight:800;color:var(--sun)}.answer{padding:12px 0 0}.quizcard{margin-top:15px;background:linear-gradient(140deg,#1d3045,#1a273a);border:1px solid #3d536d;border-radius:24px;padding:clamp(20px,4vw,34px)}.qmeta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;font-weight:800}.qtext{font:600 clamp(20px,3vw,27px)/1.4 Georgia,serif;margin:20px 0}.reveal{background:#132033;border:1px solid #3a4d66;border-radius:16px;padding:18px;margin-top:16px}.reveal b{color:var(--mint)}.feedback{color:var(--sun);font-weight:800;min-height:24px;margin:10px 0}.footer{text-align:center;color:var(--muted);padding:35px 10px 0;font-size:13px}.hide{display:none!important}.filters{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.filters input{flex:1;min-width:220px;background:#111d2d;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--ink)}.topic-links{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.topic-links button{white-space:nowrap}.note{font-size:14px;color:var(--muted)}
-@media(max-width:720px){.shell{padding:14px 13px 42px}.top{align-items:flex-start}.topright{flex-wrap:wrap;justify-content:flex-end}.grid{grid-template-columns:1fr}.hero{border-radius:21px}.hero:after{right:-10%;font-size:190px}.bar{align-items:flex-start;flex-direction:column}.bar h2{font-size:27px}.topright .ghost{padding:9px 11px}.quizcard{border-radius:18px}.actions button{flex:1}.topic-links{margin-right:-13px;padding-right:13px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style></head><body><div class="shell"><header class="top"><div class="brand">GANDMARI <span>MATHS</span> ✦</div><div class="topright"><div class="xp" id="xp">⚡ 0 XP</div><button class="ghost" onclick="goHome()">⌂ Home</button></div></header><main id="app"></main><footer class="footer">Built for your Semester 1 Discrete Mathematics mock · progress stays in this browser</footer></div><script>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0d14">
+<title>GANDMARI MATHS</title>
+<style>
+  :root {
+    --bg-deep: #07080d;
+    --bg: #0b0d14;
+    --surface: #11141c;
+    --raised: #1a1e28;
+    --line: rgba(238, 240, 245, 0.08);
+    --line-strong: rgba(238, 240, 245, 0.16);
+    --ink: #eef0f5;
+    --ink-2: #a3a9b8;
+    --muted: #7a8296;
+    --accent: #7be0c3;
+    --accent-dim: rgba(123, 224, 195, 0.12);
+    --accent-ink: #0b0d14;
+    --positive: #4cc38a;
+    --positive-dim: rgba(76, 195, 138, 0.12);
+    --warn: #d4a657;
+    --warn-dim: rgba(212, 166, 87, 0.12);
+    --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --r-panel: 16px;
+    --r-card: 12px;
+    --r-ctrl: 8px;
+    --r-tag: 4px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: dark;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  button,
+  summary {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  summary:focus-visible,
+  .topic-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px 64px;
+  }
+
+  /* Header */
+  .top {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 32px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+
+  .brand-mark {
+    width: 20px;
+    height: 20px;
+    border-radius: var(--r-tag);
+    background: var(--accent);
+    color: var(--accent-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .brand span.accent {
+    color: var(--accent);
+  }
+
+  .topright {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .xp {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    color: var(--ink-2);
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-ctrl);
+    background: var(--surface);
+  }
+
+  .xp strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: var(--r-ctrl);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .btn-lg {
+    height: 44px;
+    padding: 0 20px;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: #dce0ea;
+    border-color: #dce0ea;
+  }
+
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+
+  .btn-accent:hover:not(:disabled) {
+    background: #8ee6cc;
+    border-color: #8ee6cc;
+  }
+
+  .btn-secondary {
+    background: var(--raised);
+    color: var(--ink);
+    border-color: var(--line);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    border-color: var(--line-strong);
+    background: #212633;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-2);
+    border-color: var(--line);
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+
+  .btn-positive {
+    background: var(--positive-dim);
+    color: var(--positive);
+    border-color: rgba(76, 195, 138, 0.28);
+  }
+
+  .btn-positive:hover:not(:disabled) {
+    background: rgba(76, 195, 138, 0.18);
+  }
+
+  .btn-warn {
+    background: var(--warn-dim);
+    color: var(--warn);
+    border-color: rgba(212, 166, 87, 0.28);
+  }
+
+  .btn-warn:hover:not(:disabled) {
+    background: rgba(212, 166, 87, 0.18);
+  }
+
+  /* Entrance */
+  .view-enter {
+    animation: fadeUp 320ms var(--ease) both;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr);
+    gap: 24px;
+    align-items: stretch;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+    margin-bottom: 40px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 4.5vw, 48px);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    margin: 0 0 16px;
+    color: var(--ink);
+  }
+
+  .quote {
+    margin: 0 0 16px;
+    padding-left: 12px;
+    border-left: 2px solid var(--accent);
+    color: var(--ink-2);
+    font-size: 15px;
+    line-height: 1.5;
+    max-width: 560px;
+  }
+
+  .hero-desc {
+    color: var(--ink-2);
+    margin: 0 0 24px;
+    max-width: 560px;
+    font-size: 14px;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .summary-panel {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .summary-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .summary-big {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .summary-big span {
+    font-size: 16px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .summary-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+
+  .summary-row strong {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* Meters */
+  .meter {
+    height: 4px;
+    background: var(--raised);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .meter i {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: transform 240ms var(--ease);
+    transform-origin: left center;
+  }
+
+  /* Section bar */
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 24px 0 16px;
+  }
+
+  .bar h2 {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .muted {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* Topic grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .topic-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    padding: 20px 24px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+  }
+
+  .topic-card:hover {
+    background: #151923;
+    border-color: var(--line-strong);
+  }
+
+  .topic-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  .topic-count {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .topic-title {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .topic-sub {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    flex: 1;
+  }
+
+  .topic-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Topic switcher */
+  .topic-links {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 0 0 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(238, 240, 245, 0.16) transparent;
+  }
+
+  .topic-links::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .topic-links::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .topic-links::-webkit-scrollbar-thumb {
+    background: rgba(238, 240, 245, 0.16);
+    border-radius: 3px;
+  }
+
+  .topic-links::-webkit-scrollbar-thumb:hover {
+    background: rgba(238, 240, 245, 0.28);
+  }
+
+  .topic-links button {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: var(--r-ctrl);
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 13px;
+    white-space: nowrap;
+    transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+  }
+
+  .topic-links button:hover {
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .topic-links button.active {
+    background: var(--raised);
+    border-color: var(--line-strong);
+    color: var(--ink);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  /* Lesson & mock boxes */
+  .box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+
+  .lesson {
+    border-left: 2px solid var(--accent);
+  }
+
+  .box h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .box-body {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  .mock summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    list-style: none;
+  }
+
+  .mock summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mock .answer {
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  /* Question navigator */
+  .q-strip {
+    display: grid;
+    grid-template-columns: repeat(20, minmax(0, 1fr));
+    gap: 4px;
+    margin: 12px 0 16px;
+  }
+
+  .q-pip {
+    height: 28px;
+    border-radius: var(--r-tag);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 11px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+  }
+
+  .q-pip:hover {
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+
+  .q-pip.got {
+    background: var(--positive-dim);
+    border-color: rgba(76, 195, 138, 0.35);
+    color: var(--positive);
+  }
+
+  .q-pip.retry {
+    background: var(--warn-dim);
+    border-color: rgba(212, 166, 87, 0.35);
+    color: var(--warn);
+  }
+
+  .q-pip.current {
+    border-color: var(--accent);
+    color: var(--ink);
+    background: var(--raised);
+  }
+
+  /* Quiz / Practice card */
+  .quizcard {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+    padding: 28px 32px;
+  }
+
+  .qmeta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .qstatus {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: var(--r-tag);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+  }
+
+  .qstatus.got {
+    color: var(--positive);
+    border-color: rgba(76, 195, 138, 0.3);
+    background: var(--positive-dim);
+  }
+
+  .qstatus.retry {
+    color: var(--warn);
+    border-color: rgba(212, 166, 87, 0.3);
+    background: var(--warn-dim);
+  }
+
+  .qtext {
+    font-size: clamp(19px, 2.4vw, 24px);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink);
+    margin: 20px 0 24px;
+    max-width: 760px;
+  }
+
+  .row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .reveal {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    padding: 20px;
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  .reveal-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .reveal p {
+    margin: 12px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .feedback {
+    color: var(--ink-2);
+    font-size: 13px;
+    min-height: 20px;
+    margin: 16px 0 0;
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* Quiz complete */
+  .complete-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+    padding: 40px 32px;
+  }
+
+  .complete-card h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+  }
+
+  .complete-card p {
+    color: var(--ink-2);
+    max-width: 520px;
+    margin: 0 0 24px;
+  }
+
+  .footer {
+    text-align: left;
+    color: var(--muted);
+    padding: 24px 0 0;
+    margin-top: 48px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .hide {
+    display: none !important;
+  }
+
+  @media (max-width: 820px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 24px;
+    }
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .q-strip {
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .shell {
+      padding: 0 16px 48px;
+    }
+    .top {
+      height: auto;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+    .quizcard {
+      padding: 20px;
+    }
+    .bar {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .actions .btn {
+      flex: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    .view-enter {
+      animation: none !important;
+      scroll-behavior: auto !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <button class="brand" onclick="goHome()" aria-label="GANDMARI MATHS home">
+      <span class="brand-mark" aria-hidden="true">Σ</span>
+      <span>GANDMARI <span class="accent">MATHS</span></span>
+    </button>
+    <div class="topright">
+      <div class="xp" id="xp"><strong>0</strong> XP</div>
+      <button class="btn btn-ghost" onclick="goHome()">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        <span>Home</span>
+      </button>
+    </div>
+  </header>
+  <main id="app"></main>
+  <footer class="footer">
+    <span>Semester 1 Discrete Mathematics mock practice</span>
+    <span>Progress saved locally in this browser</span>
+  </footer>
+</div>
+<script>
 const topics=[];
 function add(title,subtitle,lesson,mock,questions){topics.push({title,subtitle,lesson,mock,questions})}
 // 1 Linear constraints and probability
@@ -62,25 +889,384 @@ function choose(n,k){let r=1;for(let i=1;i<=k;i++)r=r*(n-i+1)/i;return Math.roun
  add('8 · Generating functions and constraints','Encode each depot’s allowed quantities as a power series, multiply independent choices, simplify, then read the coefficient.',`Depot A: 1+x³+x⁶+…=1/(1−x³). Depot B: 1+x+x². Depot C: 1+x+x²+…=1/(1−x). Depot D: x²+x³+…=x²/(1−x). Multiply:<br>G(x)=[1/(1−x³)](1+x+x²)[1/(1−x)][x²/(1−x)]. Since 1+x+x²=(1−x³)/(1−x), cancel to get <b>G(x)=x²/(1−x)²</b>.<br>[xⁿ]G=[xⁿ⁻²](1−x)^−2 = n−1 for n≥2, and 0 for n<2.`,`<b>Mock solution:</b><br>A. A: 1/(1−x³). B: 1+x+x². C: 1/(1−x). D: x²/(1−x).<br>B. Multiply the four OGFs.<br>C. 1+x+x²=(1−x³)/(1−x), so the 1−x³ factor cancels: <b>G(x)=x²/(1−x)²</b>.<br>D. (1−x)^−2=Σₘ≥0(m+1)xᵐ. Shift by x²: coefficient is <b>n−1 for n≥2</b>, and 0 for n<2.`,qs)
 }
 
-const app=document.querySelector('#app');
-function readStore(k,fallback){try{const v=localStorage.getItem(k);return v===null?fallback:JSON.parse(v)}catch{return fallback}}let progress=readStore('mq-progress',{});let xp=Number(readStore('mq-xp',0));let mode='home', ti=0, qi=0, reveal=false, queue=[], qpos=0, score=0;
-function save(){try{localStorage.setItem('mq-progress',JSON.stringify(progress));localStorage.setItem('mq-xp',JSON.stringify(xp))}catch{}document.querySelector('#xp').textContent='⚡ '+xp+' XP'}
-function safe(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
-function doneCount(i){return Object.keys(progress).filter(k=>k.startsWith(i+'-')&&progress[k]==='got').length}
-function goHome(){mode='home';renderHome();window.scrollTo({top:0,behavior:'smooth'})}
-function renderHome(){mode='home';save();let completed=topics.reduce((a,_,i)=>a+doneCount(i),0);app.innerHTML=`<section class="hero"><div class="eyebrow">Your two-day exam power-up</div><h1>GANDMARI MATHS</h1><blockquote class="quote">“maths me meri mar gyi hai gaand mujhe bannna nahi engineer me hu ek raand”</blockquote><p>Eight mock-test concepts, mini-lessons, worked solutions and 160 practice questions. Pick a topic or jump into a mixed quiz. Pehle khud try karo, phir solution unlock karke samjho.</p><div class="stats"><span class="stat">📚 8 topics</span><span class="stat">🧠 160 practice questions</span><span class="stat">✅ ${completed} marked mastered</span></div><div class="actions"><button class="primary" onclick="startMixed()">🎲 Start mixed quiz</button><button class="secondary" onclick="openTopic(0)">▶ Start learning</button></div></section><div class="bar"><h2>Choose your next level</h2><span class="muted">Tap a card to study</span></div><div class="grid">${topics.map((t,i)=>{let n=doneCount(i),pct=Math.round(n/20*100);return `<article class="topic-card" tabindex="0" onclick="openTopic(${i})" onkeydown="if(event.key==='Enter')openTopic(${i})"><div class="tag">Level ${i+1} · ${n}/20 mastered</div><div class="topic-title">${safe(t.title.slice(4))}</div><div class="muted">${safe(t.subtitle)}</div><div class="meter"><i style="width:${pct}%"></i></div><div class="note">${pct}% progress · 20 questions + mock solution</div></article>`}).join('')}</div>`}
-function openTopic(i){ti=i;qi=0;reveal=false;mode='topic';renderTopic();window.scrollTo({top:0,behavior:'smooth'})}
-function topicLinks(){return `<div class="topic-links">${topics.map((t,i)=>`<button class="ghost" onclick="openTopic(${i})">${i+1}. ${safe(t.title.slice(4))}</button>`).join('')}</div>`}
-function renderTopic(){const t=topics[ti],q=t.questions[qi],key=ti+'-'+qi;mode='topic';app.innerHTML=`${topicLinks()}<div class="bar"><div><div class="tag">Topic ${ti+1} · Mock question ${ti+1}</div><h2>${safe(t.title.slice(4))}</h2></div><button class="secondary" onclick="startTopicQuiz(${ti})">🎯 Quiz this topic</button></div><section class="box lesson"><h3>💡 Concept, simply</h3><div>${t.lesson}</div></section><details class="box mock" open><summary>📝 Worked solution to your mock question</summary><div class="answer">${t.mock}</div></details><div class="bar"><h2>Practice arena</h2><span class="muted">Question ${qi+1} of 20 · ${doneCount(ti)}/20 mastered</span></div><div class="meter"><i style="width:${Math.round((qi+1)/20*100)}%"></i></div><section class="quizcard"><div class="qmeta"><span>QUESTION ${String(qi+1).padStart(2,'0')}</span><span>${progress[key]==='got'?'✅ Mastered':progress[key]==='retry'?'🔁 Review again':'⭐ New challenge'}</span></div><div class="qtext">${q.q}</div><div class="row"><button class="primary" onclick="toggleAnswer()">${reveal?'🙈 Hide solution':'💡 Reveal worked answer'}</button><button class="ghost" onclick="markPractice('got')">✅ I got it</button><button class="ghost" onclick="markPractice('retry')">🔁 Need another try</button></div>${reveal?`<div class="reveal"><div><b>Answer & working</b><br>${q.a}</div><p><b>Why this works:</b> ${q.e}</p></div>`:''}<div class="feedback" id="feedback"></div><div class="bar"><button class="ghost" onclick="moveQuestion(-1)" ${qi===0?'disabled':''}>← Previous</button><span class="muted">Keep going, you’ve got this.</span><button class="secondary" onclick="moveQuestion(1)">Next →</button></div></section>`}
-function toggleAnswer(){reveal=!reveal;renderTopic()}
-function moveQuestion(d){qi=(qi+d+20)%20;reveal=false;renderTopic();document.querySelector('.quizcard').scrollIntoView({behavior:'smooth',block:'start'})}
-function markPractice(value){let key=ti+'-'+qi;if(value==='got'&&progress[key]!=='got'){xp+=10;progress[key]='got'}else if(value==='retry'){progress[key]='retry'}save();if(qi<19){qi++;reveal=false;renderTopic()}else{renderTopic();document.querySelector('.feedback').textContent='Topic complete! Review any 🔁 questions, then try the topic quiz.'}}
-function startTopicQuiz(i){makeQuiz(topics[i].questions.map((q,j)=>({q,ti:i,qi:j})),topics[i].title.slice(4))}
-function startMixed(){let all=[];topics.forEach((t,i)=>t.questions.forEach((q,j)=>all.push({q,ti:i,qi:j})));all.sort(()=>Math.random()-.5);makeQuiz(all.slice(0,10),'Mixed quiz · 10 questions')}
-function makeQuiz(items,title){queue=items;qpos=0;score=0;mode='quiz';reveal=false;quizTitle=title;renderQuiz();window.scrollTo({top:0,behavior:'smooth'})}
-let quizTitle='Quiz';
-function renderQuiz(){if(qpos>=queue.length){app.innerHTML=`<section class="hero"><div class="eyebrow">Quiz complete</div><h1>${score} / ${queue.length} got it!</h1><p>${score===queue.length?'Perfect run! You’re exam-ready on this set.':score>=queue.length*.7?'Strong work. Revisit the questions you marked for review.':'Good start. Review the explanations, then take another run.'}</p><div class="actions"><button class="primary" onclick="startMixed()">🔄 Play again</button><button class="secondary" onclick="goHome()">Back to topics</button></div></section>`;return}let item=queue[qpos],q=item.q;app.innerHTML=`${topicLinks()}<div class="bar"><div><div class="tag">🎯 ${safe(quizTitle)}</div><h2>Mixed challenge</h2></div><span class="xp">⭐ ${score} points</span></div><div class="meter"><i style="width:${qpos/queue.length*100}%"></i></div><section class="quizcard"><div class="qmeta"><span>ROUND ${qpos+1} / ${queue.length}</span><span>${safe(topics[item.ti].title.slice(4))}</span></div><div class="qtext">${q.q}</div><button class="primary" onclick="toggleQuizAnswer()">${reveal?'🙈 Hide solution':'💡 Reveal worked answer'}</button>${reveal?`<div class="reveal"><b>Answer & working</b><br>${q.a}<p><b>Why:</b> ${q.e}</p></div><div class="row" style="margin-top:16px"><button class="good" onclick="quizMark(true)">✅ Got it</button><button class="retry" onclick="quizMark(false)">🔁 Review this</button></div>`:''}<div class="feedback">Try it on paper before revealing. No rush!</div></section>`}
-function toggleQuizAnswer(){reveal=!reveal;renderQuiz()}
-function quizMark(correct){if(correct)score++;else{let item=queue[qpos];progress[item.ti+'-'+item.qi]='retry'}if(correct){let item=queue[qpos];if(progress[item.ti+'-'+item.qi]!=='got')xp+=10;progress[item.ti+'-'+item.qi]='got'}save();qpos++;reveal=false;renderQuiz()}
+const ICONS = {
+  play: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
+  shuffle: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>`,
+  check: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
+  rotate: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`,
+  eye: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+  eyeOff: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>`,
+  book: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+  fileText: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
+  target: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`,
+  arrowLeft: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>`,
+  arrowRight: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`
+};
+
+const app = document.querySelector("#app");
+function readStore(k, fallback) {
+  try {
+    const v = localStorage.getItem(k);
+    return v === null ? fallback : JSON.parse(v);
+  } catch {
+    return fallback;
+  }
+}
+let progress = readStore("mq-progress", {});
+let xp = Number(readStore("mq-xp", 0));
+let mode = "home", ti = 0, qi = 0, reveal = false, queue = [], qpos = 0, score = 0;
+let quizTitle = "Quiz";
+let lastQuizMode = { kind: "mixed", ti: 0 };
+
+function save() {
+  try {
+    localStorage.setItem("mq-progress", JSON.stringify(progress));
+    localStorage.setItem("mq-xp", JSON.stringify(xp));
+  } catch {}
+  document.querySelector("#xp").innerHTML = `<strong>${xp}</strong> XP`;
+}
+
+function safe(s) {
+  return String(s)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+
+function doneCount(i) {
+  const prefix = String(i);
+  return Object.keys(progress).filter(
+    (k) => k.split("-")[0] === prefix && progress[k] === "got"
+  ).length;
+}
+
+function retryCount() {
+  return Object.keys(progress).filter((k) => progress[k] === "retry").length;
+}
+
+function goHome() {
+  mode = "home";
+  renderHome();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderHome() {
+  mode = "home";
+  save();
+  const totalQ = topics.reduce((a, t) => a + t.questions.length, 0);
+  const completed = topics.reduce((a, _, i) => a + doneCount(i), 0);
+  const flagged = retryCount();
+  const overallPct = totalQ ? Math.round((completed / totalQ) * 100) : 0;
+
+  app.innerHTML = `<div class="view-enter">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Semester 1 · Discrete Mathematics</div>
+        <h1>GANDMARI MATHS</h1>
+        <blockquote class="quote">“maths me meri mar gyi hai gaand mujhe bannna nahi engineer me hu ek raand”</blockquote>
+        <p class="hero-desc">Eight mock-test concepts, short lessons, worked solutions and 160 practice questions. Try each problem on paper before revealing the working.</p>
+        <div class="actions">
+          <button class="btn btn-lg btn-accent" onclick="startMixed()">${ICONS.shuffle}<span>Start mixed quiz</span></button>
+          <button class="btn btn-lg btn-secondary" onclick="openTopic(0)">${ICONS.play}<span>Start topic 1</span></button>
+        </div>
+      </div>
+      <aside class="summary-panel" aria-label="Overall progress">
+        <div>
+          <div class="summary-label">Mastered across all topics</div>
+          <div class="summary-big">${completed}<span> / ${totalQ}</span></div>
+        </div>
+        <div class="meter" role="progressbar" aria-valuenow="${overallPct}" aria-valuemin="0" aria-valuemax="100">
+          <i style="width:100%;transform:scaleX(${overallPct / 100})"></i>
+        </div>
+        <div class="summary-rows">
+          <div class="summary-row"><span>Topics</span><strong>${topics.length}</strong></div>
+          <div class="summary-row"><span>Practice questions</span><strong>${totalQ}</strong></div>
+          <div class="summary-row"><span>Flagged for review</span><strong>${flagged}</strong></div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="bar">
+      <h2>Topics</h2>
+      <span class="muted">Select a module to study</span>
+    </div>
+    <div class="grid">
+      ${topics
+        .map((t, i) => {
+          const n = doneCount(i);
+          const count = t.questions.length;
+          const pct = Math.round((n / count) * 100);
+          return `<article class="topic-card" role="button" tabindex="0" onclick="openTopic(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTopic(${i})}">
+            <div class="topic-head">
+              <span class="tag">${String(i + 1).padStart(2, "0")}</span>
+              <span class="topic-count">${n} / ${count}</span>
+            </div>
+            <div class="topic-title">${safe(t.title.slice(4))}</div>
+            <div class="topic-sub">${safe(t.subtitle)}</div>
+            <div class="meter"><i style="width:100%;transform:scaleX(${pct / 100})"></i></div>
+            <div class="topic-foot">
+              <span class="num">${pct}% mastered</span>
+              <span>Mock solution + ${count} questions</span>
+            </div>
+          </article>`;
+        })
+        .join("")}
+    </div>
+  </div>`;
+}
+
+function openTopic(i) {
+  ti = i;
+  qi = 0;
+  reveal = false;
+  mode = "topic";
+  renderTopic();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function jumpQuestion(index) {
+  qi = index;
+  reveal = false;
+  renderTopic();
+}
+
+function topicLinks() {
+  return `<nav class="topic-links" aria-label="Topics">${topics
+    .map(
+      (t, i) =>
+        `<button class="${mode === "topic" && ti === i ? "active" : ""}" onclick="openTopic(${i})">${i + 1}. ${safe(t.title.slice(4))}</button>`
+    )
+    .join("")}</nav>`;
+}
+
+function renderTopic() {
+  const t = topics[ti];
+  const q = t.questions[qi];
+  const key = ti + "-" + qi;
+  const total = t.questions.length;
+  const status = progress[key];
+  mode = "topic";
+
+  app.innerHTML = `<div class="view-enter">
+    ${topicLinks()}
+    <div class="bar">
+      <div>
+        <div class="eyebrow" style="margin-bottom:4px">Topic ${ti + 1} · Mock question ${ti + 1}</div>
+        <h2>${safe(t.title.slice(4))}</h2>
+      </div>
+      <button class="btn btn-secondary" onclick="startTopicQuiz(${ti})">${ICONS.target}<span>Quiz this topic</span></button>
+    </div>
+
+    <section class="box lesson">
+      <h3>${ICONS.book}<span>Concept summary</span></h3>
+      <div class="box-body">${t.lesson}</div>
+    </section>
+
+    <details class="box mock" open>
+      <summary>${ICONS.fileText}<span>Worked solution to mock question ${ti + 1}</span></summary>
+      <div class="answer">${t.mock}</div>
+    </details>
+
+    <div class="bar" style="margin-top:32px">
+      <h2>Practice</h2>
+      <span class="muted num">Question ${qi + 1} / ${total} · ${doneCount(ti)} / ${total} mastered</span>
+    </div>
+
+    <div class="q-strip" role="group" aria-label="Question navigator">
+      ${t.questions
+        .map((_, idx) => {
+          const st = progress[ti + "-" + idx];
+          const cls = ["q-pip"];
+          if (st === "got") cls.push("got");
+          else if (st === "retry") cls.push("retry");
+          if (idx === qi) cls.push("current");
+          return `<button class="${cls.join(" ")}" onclick="jumpQuestion(${idx})" aria-label="Question ${idx + 1}" ${idx === qi ? 'aria-current="true"' : ""}>${idx + 1}</button>`;
+        })
+        .join("")}
+    </div>
+
+    <section class="quizcard">
+      <div class="qmeta">
+        <span class="num">Question ${qi + 1} / ${total}</span>
+        <span class="qstatus ${status === "got" ? "got" : status === "retry" ? "retry" : ""}">${
+    status === "got" ? "Mastered" : status === "retry" ? "Review again" : "Unseen"
+  }</span>
+      </div>
+      <div class="qtext">${q.q}</div>
+      <div class="row">
+        <button class="btn btn-primary" onclick="toggleAnswer()">${
+          reveal ? `${ICONS.eyeOff}<span>Hide solution</span>` : `${ICONS.eye}<span>Reveal solution</span>`
+        }</button>
+        <button class="btn btn-positive" onclick="markPractice('got')">${ICONS.check}<span>I got it</span></button>
+        <button class="btn btn-warn" onclick="markPractice('retry')">${ICONS.rotate}<span>Review later</span></button>
+      </div>
+      ${
+        reveal
+          ? `<div class="reveal"><span class="reveal-label">Answer and working</span><div>${q.a}</div><p><strong>Why this works:</strong> ${q.e}</p></div>`
+          : ""
+      }
+      <div class="feedback" id="feedback"></div>
+      <div class="card-foot">
+        <button class="btn btn-ghost" onclick="moveQuestion(-1)" ${qi === 0 ? "disabled" : ""}>${ICONS.arrowLeft}<span>Previous</span></button>
+        <span class="muted num">${qi + 1} / ${total}</span>
+        <button class="btn btn-secondary" onclick="moveQuestion(1)"><span>Next</span>${ICONS.arrowRight}</button>
+      </div>
+    </section>
+  </div>`;
+}
+
+function toggleAnswer() {
+  reveal = !reveal;
+  renderTopic();
+}
+
+function moveQuestion(d) {
+  const total = topics[ti].questions.length;
+  qi = (qi + d + total) % total;
+  reveal = false;
+  renderTopic();
+  document.querySelector(".quizcard").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function markPractice(value) {
+  const key = ti + "-" + qi;
+  const total = topics[ti].questions.length;
+  if (value === "got" && progress[key] !== "got") {
+    xp += 10;
+    progress[key] = "got";
+  } else if (value === "retry") {
+    progress[key] = "retry";
+  }
+  save();
+  if (qi < total - 1) {
+    qi++;
+    reveal = false;
+    renderTopic();
+  } else {
+    renderTopic();
+    document.querySelector("#feedback").textContent =
+      "Reached the last question in this topic. Revisit flagged items or take the topic quiz.";
+  }
+}
+
+function startTopicQuiz(i) {
+  lastQuizMode = { kind: "topic", ti: i };
+  makeQuiz(
+    topics[i].questions.map((q, j) => ({ q, ti: i, qi: j })),
+    topics[i].title.slice(4)
+  );
+}
+
+function startMixed() {
+  lastQuizMode = { kind: "mixed", ti: 0 };
+  const all = [];
+  topics.forEach((t, i) => t.questions.forEach((q, j) => all.push({ q, ti: i, qi: j })));
+  all.sort(() => Math.random() - 0.5);
+  makeQuiz(all.slice(0, 10), "Mixed quiz · 10 questions");
+}
+
+function replayQuiz() {
+  if (lastQuizMode.kind === "topic") startTopicQuiz(lastQuizMode.ti);
+  else startMixed();
+}
+
+function makeQuiz(items, title) {
+  queue = items;
+  qpos = 0;
+  score = 0;
+  mode = "quiz";
+  reveal = false;
+  quizTitle = title;
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderQuiz() {
+  if (qpos >= queue.length) {
+    const msg =
+      score === queue.length
+        ? "All questions answered correctly on this run."
+        : score >= queue.length * 0.7
+        ? "Solid score. Revisit the questions flagged for review."
+        : "Review the worked solutions, then try another run.";
+    app.innerHTML = `<div class="view-enter">
+      ${topicLinks()}
+      <section class="complete-card">
+        <div class="eyebrow">Quiz complete · ${safe(quizTitle)}</div>
+        <h1 class="num">${score} / ${queue.length} correct</h1>
+        <p>${msg}</p>
+        <div class="actions">
+          <button class="btn btn-lg btn-accent" onclick="replayQuiz()">${ICONS.rotate}<span>Run again</span></button>
+          <button class="btn btn-lg btn-secondary" onclick="goHome()">Back to topics</button>
+        </div>
+      </section>
+    </div>`;
+    return;
+  }
+
+  const item = queue[qpos];
+  const q = item.q;
+  const pct = queue.length ? Math.round((qpos / queue.length) * 100) : 0;
+
+  app.innerHTML = `<div class="view-enter">
+    ${topicLinks()}
+    <div class="bar">
+      <div>
+        <div class="eyebrow" style="margin-bottom:4px">${lastQuizMode.kind === "topic" ? "Topic quiz" : "Mixed quiz"}</div>
+        <h2>${safe(quizTitle)}</h2>
+      </div>
+      <span class="xp">Score <strong>${score}</strong></span>
+    </div>
+    <div class="meter" style="margin-bottom:16px"><i style="width:100%;transform:scaleX(${pct / 100})"></i></div>
+    <section class="quizcard">
+      <div class="qmeta">
+        <span class="num">Round ${qpos + 1} / ${queue.length}</span>
+        <span>${safe(topics[item.ti].title.slice(4))}</span>
+      </div>
+      <div class="qtext">${q.q}</div>
+      <button class="btn btn-primary" onclick="toggleQuizAnswer()">${
+        reveal ? `${ICONS.eyeOff}<span>Hide solution</span>` : `${ICONS.eye}<span>Reveal solution</span>`
+      }</button>
+      ${
+        reveal
+          ? `<div class="reveal">
+              <span class="reveal-label">Answer and working</span>
+              <div>${q.a}</div>
+              <p><strong>Why this works:</strong> ${q.e}</p>
+            </div>
+            <div class="row" style="margin-top:16px">
+              <button class="btn btn-positive" onclick="quizMark(true)">${ICONS.check}<span>Got it</span></button>
+              <button class="btn btn-warn" onclick="quizMark(false)">${ICONS.rotate}<span>Review later</span></button>
+            </div>`
+          : ""
+      }
+      <div class="feedback">Work it out on paper before revealing the solution</div>
+    </section>
+  </div>`;
+}
+
+function toggleQuizAnswer() {
+  reveal = !reveal;
+  renderQuiz();
+}
+
+function quizMark(correct) {
+  const item = queue[qpos];
+  const key = item.ti + "-" + item.qi;
+  if (correct) {
+    score++;
+    if (progress[key] !== "got") xp += 10;
+    progress[key] = "got";
+  } else {
+    progress[key] = "retry";
+  }
+  save();
+  qpos++;
+  reveal = false;
+  renderQuiz();
+}
+
 renderHome();
-</script></body></html>
+</script>
+</body>
+</html>
