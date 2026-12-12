@@ -197,7 +197,9 @@
   .topright {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 
   .xp {
@@ -209,6 +211,7 @@
     border: 1px solid var(--line);
     border-radius: var(--r-ctrl);
     background: var(--surface);
+    white-space: nowrap;
   }
 
   .xp strong {
@@ -841,7 +844,7 @@
   /* Search & filter */
   .filters {
     display: grid;
-    grid-template-columns: minmax(200px, 1fr) 200px 160px;
+    grid-template-columns: minmax(200px, 1fr) minmax(220px, 260px) 160px;
     gap: 12px;
     margin-bottom: 16px;
   }
@@ -855,6 +858,9 @@
     color: var(--ink);
     font: inherit;
     font-size: 14px;
+    min-width: 0;
+    width: 100%;
+    text-overflow: ellipsis;
     transition: border-color 140ms var(--ease);
   }
 
@@ -956,7 +962,18 @@
     .top {
       height: auto;
       padding: 12px 0;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+    .topright {
+      justify-content: flex-start;
+      gap: 8px;
+    }
+    .topright .btn {
+      height: 32px;
+      padding: 0 10px;
+      font-size: 13px;
     }
     .quizcard {
       padding: 20px;
@@ -1104,6 +1121,7 @@ function readStore(k, fallback) {
   }
 }
 let progress = readStore("mq-progress", {});
+let awarded = readStore("mq-awarded", {});
 let xp = Number(readStore("mq-xp", 0));
 let mode = "home", ti = 0, qi = 0, reveal = false, queue = [], qpos = 0, score = 0;
 let quizTitle = "Quiz";
@@ -1150,9 +1168,17 @@ function updateTimerEl() {
 function save() {
   try {
     localStorage.setItem("mq-progress", JSON.stringify(progress));
+    localStorage.setItem("mq-awarded", JSON.stringify(awarded));
     localStorage.setItem("mq-xp", JSON.stringify(xp));
   } catch {}
   document.querySelector("#xp").innerHTML = `<strong>${xp}</strong> XP`;
+}
+
+function awardXpOnce(key) {
+  if (!awarded[key]) {
+    awarded[key] = true;
+    xp += 10;
+  }
 }
 
 function safe(s) {
@@ -1484,8 +1510,8 @@ function moveQuestion(d) {
 function markPractice(value) {
   const key = ti + "-" + qi;
   const total = topics[ti].questions.length;
-  if (value === "got" && progress[key] !== "got") {
-    xp += 10;
+  if (value === "got") {
+    awardXpOnce(key);
     progress[key] = "got";
   } else if (value === "retry") {
     progress[key] = "retry";
@@ -1686,7 +1712,7 @@ function quizMark(correct) {
   quizResults.push({ ti: item.ti, qi: item.qi, correct });
   if (correct) {
     score++;
-    if (progress[key] !== "got") xp += 10;
+    awardXpOnce(key);
     progress[key] = "got";
   } else {
     progress[key] = "retry";
@@ -1724,7 +1750,7 @@ function setDataStatus(msg) {
 }
 
 function exportProgress() {
-  const payload = JSON.stringify({ progress, xp, exportedAt: new Date().toISOString() }, null, 2);
+  const payload = JSON.stringify({ progress, awarded, xp, exportedAt: new Date().toISOString() }, null, 2);
   const blob = new Blob([payload], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -1752,6 +1778,7 @@ function importProgress(event) {
         return;
       }
       progress = data.progress;
+      awarded = data.awarded && typeof data.awarded === "object" && !Array.isArray(data.awarded) ? data.awarded : {};
       xp = Number.isFinite(Number(data.xp)) ? Math.max(0, Number(data.xp)) : 0;
       save();
       if (mode === "home") renderHome();
@@ -1783,6 +1810,7 @@ function resetProgress() {
   resetArmed = false;
   if (btn) btn.textContent = "Reset progress";
   progress = {};
+  awarded = {};
   xp = 0;
   save();
   if (mode === "home") renderHome();
