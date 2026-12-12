@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0d14">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
 <title>GANDMARI MATHS</title>
 <style>
   :root {
@@ -2294,6 +2296,9 @@ function pomoToggleRun() {
 applyTheme(readStore("mq-theme", "dark") === "light" ? "light" : "dark");
 renderPomo();
 renderHome();
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
 </script>
 </body>
 </html>
