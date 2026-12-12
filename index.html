@@ -983,6 +983,7 @@ function renderHome() {
           <div class="summary-row"><span>Practice questions</span><strong>${totalQ}</strong></div>
           <div class="summary-row"><span>Flagged for review</span><strong>${flagged}</strong></div>
         </div>
+        ${flagged > 0 ? `<button class="btn btn-warn" style="width:100%" onclick="startFlagged()">${ICONS.rotate}<span>Review ${flagged} flagged</span></button>` : ""}
       </aside>
     </section>
 
@@ -1165,8 +1166,21 @@ function startMixed() {
   makeQuiz(all.slice(0, 10), "Mixed quiz · 10 questions");
 }
 
+function startFlagged() {
+  const flagged = [];
+  topics.forEach((t, i) =>
+    t.questions.forEach((q, j) => {
+      if (progress[i + "-" + j] === "retry") flagged.push({ q, ti: i, qi: j });
+    })
+  );
+  if (!flagged.length) return;
+  lastQuizMode = { kind: "flagged", ti: 0 };
+  makeQuiz(flagged, `Flagged review · ${flagged.length} ${flagged.length === 1 ? "question" : "questions"}`);
+}
+
 function replayQuiz() {
   if (lastQuizMode.kind === "topic") startTopicQuiz(lastQuizMode.ti);
+  else if (lastQuizMode.kind === "flagged") startFlagged();
   else startMixed();
 }
 
@@ -1212,7 +1226,7 @@ function renderQuiz() {
     ${topicLinks()}
     <div class="bar">
       <div>
-        <div class="eyebrow" style="margin-bottom:4px">${lastQuizMode.kind === "topic" ? "Topic quiz" : "Mixed quiz"}</div>
+        <div class="eyebrow" style="margin-bottom:4px">${lastQuizMode.kind === "topic" ? "Topic quiz" : lastQuizMode.kind === "flagged" ? "Flagged review" : "Mixed quiz"}</div>
         <h2>${safe(quizTitle)}</h2>
       </div>
       <span class="xp">Score <strong>${score}</strong></span>
