@@ -917,6 +917,41 @@
     color: var(--ink);
   }
 
+  .kmap-dots {
+    position: absolute;
+    bottom: 3px;
+    right: 4px;
+    display: flex;
+    gap: 2px;
+  }
+
+  .kmap-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .kmap-groups {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .kmap-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: var(--r-tag);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+  }
+
   /* Pomodoro dock */
   .pomo-dock {
     position: fixed;
