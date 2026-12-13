@@ -958,6 +958,40 @@
     color: var(--ink);
   }
 
+  /* Recurrence tracer */
+  .rec-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .rec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+  }
+
+  .rec-table th,
+  .rec-table td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+
+  .rec-table th {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 12px;
+  }
+
+  .rec-table tr.rec-total td {
+    color: var(--accent);
+    border-bottom: 0;
+    font-weight: 500;
+  }
+
   /* Pomodoro dock */
   .pomo-dock {
     position: fixed;

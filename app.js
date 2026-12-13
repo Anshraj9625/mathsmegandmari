@@ -588,6 +588,83 @@ function renderKmapBox() {
   </details>`;
 }
 
+let recState = { a: 3, b: 2, k: 3 };
+
+function recUpdate(field, val) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return;
+  recState[field] = n;
+  const el = document.querySelector("#rec-panel");
+  if (el) el.innerHTML = buildRecInner();
+}
+
+function buildRecInner() {
+  const { a, b, k } = recState;
+  const n = b ** k;
+  const c = Math.log(a) / Math.log(b);
+  let masterCase = "";
+  if (Math.abs(c - 1) < 1e-9) {
+    masterCase = `Case 2: c = log<sub>${b}</sub>(${a}) = 1 matches g(n) = n → <strong>Θ(n log n)</strong>`;
+  } else if (c > 1) {
+    masterCase = `Case 1: c = log<sub>${b}</sub>(${a}) ≈ ${c.toFixed(3)} &gt; 1 (leaves dominate) → <strong>Θ(n<sup>${c.toFixed(3)}</sup>)</strong>`;
+  } else {
+    masterCase = `Case 3: c = log<sub>${b}</sub>(${a}) ≈ ${c.toFixed(3)} &lt; 1 (root dominates) → <strong>Θ(n)</strong>`;
+  }
+
+  let rows = "";
+  let total = 0;
+  for (let i = 0; i < k; i++) {
+    const nodes = a ** i;
+    const sub = b ** (k - i);
+    const work = nodes * sub;
+    total += work;
+    rows += `<tr><td>${i}</td><td>${nodes}</td><td>${sub}</td><td>${work}</td></tr>`;
+  }
+  const leaves = a ** k;
+  total += leaves;
+  rows += `<tr><td>${k} (leaves)</td><td>${leaves}</td><td>1</td><td>${leaves}</td></tr>`;
+  rows += `<tr class="rec-total"><td colspan="3">Total T(${n})</td><td>${total}</td></tr>`;
+
+  return `<div class="row" style="gap:12px">
+      <label class="row" style="font-size:13px;color:var(--ink-2)">
+        <span>a</span>
+        <select class="field" style="width:72px" onchange="recUpdate('a', this.value)">
+          ${[1, 2, 3, 4, 5, 6].map((v) => `<option value="${v}" ${v === a ? "selected" : ""}>${v}</option>`).join("")}
+        </select>
+      </label>
+      <label class="row" style="font-size:13px;color:var(--ink-2)">
+        <span>b</span>
+        <select class="field" style="width:72px" onchange="recUpdate('b', this.value)">
+          ${[2, 3, 4].map((v) => `<option value="${v}" ${v === b ? "selected" : ""}>${v}</option>`).join("")}
+        </select>
+      </label>
+      <label class="row" style="font-size:13px;color:var(--ink-2)">
+        <span>depth k</span>
+        <select class="field" style="width:72px" onchange="recUpdate('k', this.value)">
+          ${[1, 2, 3, 4, 5].map((v) => `<option value="${v}" ${v === k ? "selected" : ""}>${v}</option>`).join("")}
+        </select>
+      </label>
+      <span class="muted num">n = ${b}<sup>${k}</sup> = ${n}</span>
+    </div>
+    <div class="kmap-out">
+      <div><strong>T(n) = ${a === 1 ? "" : a}T(n/${b}) + n</strong>, T(1) = 1</div>
+      <div style="margin-top:4px">${masterCase}</div>
+    </div>
+    <div class="rec-table-wrap">
+      <table class="rec-table">
+        <thead><tr><th>Level i</th><th>Nodes (a<sup>i</sup>)</th><th>Size (n / b<sup>i</sup>)</th><th>Level work</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+}
+
+function renderRecBox() {
+  return `<details class="box mock">
+    <summary>${ICONS.target}<span>Interactive recurrence tracer (T(n) = aT(n/b) + n)</span></summary>
+    <div class="kmap-wrap" id="rec-panel">${buildRecInner()}</div>
+  </details>`;
+}
+
 function renderTopic() {
   const t = topics[ti];
   const q = t.questions[qi];
@@ -617,6 +694,7 @@ function renderTopic() {
     </details>
 
     ${ti === 2 ? renderKmapBox() : ""}
+    ${ti === 6 ? renderRecBox() : ""}
 
     <div class="bar" style="margin-top:32px">
       <h2>Practice</h2>
