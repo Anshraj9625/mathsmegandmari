@@ -17,13 +17,26 @@ Each topic includes a concept summary, a worked mock-question solution, and **20
 
 ## Features
 
-- **Practice & question navigator:** Jump directly to any question (1–20) with mastered/flagged indicators
-- **Quiz modes:** Topic quiz, mixed 10-question quiz, **timed mock (15m)**, and **review flagged** mode
-- **Topic breakdown:** Per-topic accuracy bars and a **Retry missed** action at the end of every quiz
-- **Formula cheat sheet:** One-page revision guide covering all 8 core methods
+- **Practice & question navigator:** Jump directly to any question (1–20) with mastered/flagged indicators and clean exponent typesetting (`<sup>`)
+- **Quiz modes:** Topic quiz, mixed 10-question quiz, **timed mock (15m)**, **mock paper (8Q, 20m)**, **spaced repetition (SRS)**, and **review flagged** mode
+- **Topic breakdown:** Per-topic accuracy bars, **Retry missed**, **Copy summary**, and **Print**
+- **Interactive K-map helper (Topic 3):** 2-, 3-, and 4-variable Gray-code K-maps with automatic Quine-McCluskey minimal SOP group highlighting
+- **Interactive recurrence tracer (Topic 7):** Level-by-level expansion of `T(n) = aT(n/b) + n` with Master theorem case detection
+- **Custom per-topic notes:** Auto-saved to `localStorage` and included in Export/Import backups
+- **Formula cheat sheet:** Printable A4 one-page revision guide covering all 8 core methods
+- **Pomodoro timer:** Collapsible `25m / 5m` dock with chime and saved session counter
 - **Search & filter:** Filter all 160 questions by keyword, topic, or status (`Unseen`, `Review again`, `Mastered`)
 - **Theme toggle:** Dark ink-slate mode and warm-paper light mode (`localStorage` persisted)
-- **Progress management:** XP tracking plus **Export**, **Import**, and two-step **Reset** in the footer
+- **Offline PWA:** Installable on desktop and iOS (`manifest.json`, `icon.svg`, `icon-192.png`, `icon-512.png`, `sw.js`)
+- **Progress management:** One-time XP ledger plus **Export**, **Import**, and two-step **Reset** in the footer
+
+## Files
+
+- `index.html` — App shell and layout markup
+- `styles.css` — Dark/light themes, responsive/foldable rules, and `@media print` layout
+- `data.js` — All 8 topics, lessons, worked mock solutions, and 160 practice questions
+- `app.js` — Quiz/SRS engine, K-map minimizer, recurrence tracer, notes, search, and Pomodoro timer
+- `sw.js`, `manifest.json`, `icon.svg`, `icon-192.png`, `icon-512.png` — Offline PWA support
 
 ## Keyboard shortcuts
 
