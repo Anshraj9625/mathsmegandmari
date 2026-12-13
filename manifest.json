@@ -1,7 +1,7 @@
 {
   "name": "GANDMARI MATHS",
   "short_name": "Maths",
-  "description": "Semester 1 Discrete Mathematics practice, quizzes, K-map helper, and cheat sheet.",
+  "description": "Semester 1 Discrete Mathematics practice, quizzes, K-map helper, recurrence tracer, and cheat sheet.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0b0d14",
@@ -11,6 +11,18 @@
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
