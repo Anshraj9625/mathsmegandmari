@@ -125,6 +125,18 @@ function awardXpOnce(key) {
   }
 }
 
+function fmtMath(html) {
+  return String(html)
+    .split(/(<[^>]+>)/g)
+    .map((part) => {
+      if (part.startsWith("<")) return part;
+      return part
+        .replace(/\^\(([^)]+)\)/g, "<sup>$1</sup>")
+        .replace(/\^([−\-]?[0-9a-zA-Z]+)/g, "<sup>$1</sup>");
+    })
+    .join("");
+}
+
 function safe(s) {
   return String(s)
     .replaceAll("&", "&amp;")
@@ -596,12 +608,12 @@ function renderTopic() {
 
     <section class="box lesson">
       <h3>${ICONS.book}<span>Concept summary</span></h3>
-      <div class="box-body">${t.lesson}</div>
+      <div class="box-body">${fmtMath(t.lesson)}</div>
     </section>
 
     <details class="box mock" open>
       <summary>${ICONS.fileText}<span>Worked solution to mock question ${ti + 1}</span></summary>
-      <div class="answer">${t.mock}</div>
+      <div class="answer">${fmtMath(t.mock)}</div>
     </details>
 
     ${ti === 2 ? renderKmapBox() : ""}
@@ -631,7 +643,7 @@ function renderTopic() {
     status === "got" ? "Mastered" : status === "retry" ? "Review again" : "Unseen"
   }</span>
       </div>
-      <div class="qtext">${q.q}</div>
+      <div class="qtext">${fmtMath(q.q)}</div>
       <div class="row">
         <button class="btn btn-primary" onclick="toggleAnswer()">${
           reveal ? `${ICONS.eyeOff}<span>Hide solution</span>` : `${ICONS.eye}<span>Reveal solution</span>`
@@ -641,7 +653,7 @@ function renderTopic() {
       </div>
       ${
         reveal
-          ? `<div class="reveal"><span class="reveal-label">Answer and working</span><div>${q.a}</div><p><strong>Why this works:</strong> ${q.e}</p><div class="row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><span class="muted" style="font-size:12px">Schedule next review:</span><button class="btn btn-ghost" style="height:28px;padding:0 10px;font-size:12px" onclick="rateSrs('again')">Again · 10m</button><button class="btn btn-ghost" style="height:28px;padding:0 10px;font-size:12px" onclick="rateSrs('hard')">Hard · 1d</button><button class="btn btn-ghost" style="height:28px;padding:0 10px;font-size:12px" onclick="rateSrs('good')">Good · ${srs[key] && srs[key].rating === 'good' ? fmtInterval(Math.min(43200, srs[key].interval * 2)) : '3d'}</button></div></div>`
+          ? `<div class="reveal"><span class="reveal-label">Answer and working</span><div>${fmtMath(q.a)}</div><p><strong>Why this works:</strong> ${fmtMath(q.e)}</p><div class="row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><span class="muted" style="font-size:12px">Schedule next review:</span><button class="btn btn-ghost" style="height:28px;padding:0 10px;font-size:12px" onclick="rateSrs('again')">Again · 10m</button><button class="btn btn-ghost" style="height:28px;padding:0 10px;font-size:12px" onclick="rateSrs('hard')">Hard · 1d</button><button class="btn btn-ghost" style="height:28px;padding:0 10px;font-size:12px" onclick="rateSrs('good')">Good · ${srs[key] && srs[key].rating === 'good' ? fmtInterval(Math.min(43200, srs[key].interval * 2)) : '3d'}</button></div></div>`
           : ""
       }
       <div class="feedback" id="feedback"></div>
@@ -908,7 +920,7 @@ function renderQuiz() {
         <span class="num">Round ${qpos + 1} / ${queue.length}</span>
         <span>${safe(topics[item.ti].title.slice(4))}</span>
       </div>
-      <div class="qtext">${q.q}</div>
+      <div class="qtext">${fmtMath(q.q)}</div>
       <button class="btn btn-primary" onclick="toggleQuizAnswer()">${
         reveal ? `${ICONS.eyeOff}<span>Hide solution</span>` : `${ICONS.eye}<span>Reveal solution</span>`
       }<kbd class="kbd">R</kbd></button>
@@ -916,8 +928,8 @@ function renderQuiz() {
         reveal
           ? `<div class="reveal">
               <span class="reveal-label">Answer and working</span>
-              <div>${q.a}</div>
-              <p><strong>Why this works:</strong> ${q.e}</p>
+              <div>${fmtMath(q.a)}</div>
+              <p><strong>Why this works:</strong> ${fmtMath(q.e)}</p>
             </div>
             <div class="row" style="margin-top:16px">
               <button class="btn btn-positive" onclick="quizMark(true)">${ICONS.check}<span>Got it</span><kbd class="kbd">G</kbd></button>
