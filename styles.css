@@ -1253,3 +1253,56 @@
       transition: none !important;
     }
   }
+
+  @media print {
+    html,
+    body {
+      background: #ffffff !important;
+      color: #111111 !important;
+      color-scheme: light !important;
+    }
+    .top,
+    .topic-links,
+    .pomo-dock,
+    .footer,
+    .actions,
+    .q-strip,
+    .btn,
+    .kbd {
+      display: none !important;
+    }
+    .shell {
+      max-width: 100%;
+      padding: 0;
+    }
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 12px;
+    }
+    .box,
+    .quizcard,
+    .complete-card,
+    .cheat-formula,
+    .reveal,
+    .breakdown {
+      background: #ffffff !important;
+      color: #111111 !important;
+      border: 1px solid #cccccc !important;
+      box-shadow: none !important;
+      break-inside: avoid;
+    }
+    .topic-title,
+    .bar h2,
+    .qtext,
+    .complete-card h1,
+    .box h3 {
+      color: #000000 !important;
+    }
+    .muted,
+    .topic-sub,
+    .box-body,
+    .eyebrow,
+    .tag {
+      color: #333333 !important;
+    }
+  }

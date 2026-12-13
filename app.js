@@ -273,7 +273,10 @@ function openCheatSheet() {
         <div class="eyebrow" style="margin-bottom:4px">Last-minute revision</div>
         <h2>Formula cheat sheet</h2>
       </div>
-      <span class="muted">8 core topics</span>
+      <div class="row">
+        <span class="muted">8 core topics</span>
+        <button class="btn btn-secondary" style="height:32px;padding:0 12px;font-size:13px" onclick="window.print()">${ICONS.fileText}<span>Print</span></button>
+      </div>
     </div>
     <div class="grid">
       ${CHEAT_SHEET.map(
@@ -983,6 +986,7 @@ function renderQuiz() {
           ${missedCount > 0 ? `<button class="btn btn-lg btn-warn" onclick="retryMissed()">${ICONS.rotate}<span>Retry ${missedCount} missed</span></button>` : ""}
           <button class="btn btn-lg btn-accent" onclick="replayQuiz()">${ICONS.rotate}<span>Run again</span></button>
           <button class="btn btn-lg btn-secondary" id="copy-result-btn" onclick="copyQuizResult()">Copy summary</button>
+          <button class="btn btn-lg btn-secondary" onclick="window.print()">Print</button>
           <button class="btn btn-lg btn-ghost" onclick="goHome()">Back to topics</button>
         </div>
       </section>
