@@ -992,6 +992,27 @@
     font-weight: 500;
   }
 
+  .notes-area {
+    width: 100%;
+    min-height: 96px;
+    resize: vertical;
+    margin-top: 12px;
+    padding: 12px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--r-ctrl);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: border-color 140ms var(--ease);
+  }
+
+  .notes-area:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
   /* Pomodoro dock */
   .pomo-dock {
     position: fixed;

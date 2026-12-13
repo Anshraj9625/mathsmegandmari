@@ -27,6 +27,7 @@ function readStore(k, fallback) {
 let progress = readStore("mq-progress", {});
 let awarded = readStore("mq-awarded", {});
 let srs = readStore("mq-srs", {});
+let notes = readStore("mq-notes", {});
 let xp = Number(readStore("mq-xp", 0));
 let mode = "home", ti = 0, qi = 0, reveal = false, queue = [], qpos = 0, score = 0;
 let quizTitle = "Quiz";
@@ -75,6 +76,7 @@ function save() {
     localStorage.setItem("mq-progress", JSON.stringify(progress));
     localStorage.setItem("mq-awarded", JSON.stringify(awarded));
     localStorage.setItem("mq-srs", JSON.stringify(srs));
+    localStorage.setItem("mq-notes", JSON.stringify(notes));
     localStorage.setItem("mq-xp", JSON.stringify(xp));
   } catch {}
   document.querySelector("#xp").innerHTML = `<strong>${xp}</strong> XP`;
@@ -665,6 +667,14 @@ function renderRecBox() {
   </details>`;
 }
 
+function saveTopicNote(idx, val) {
+  if (val.trim()) notes[idx] = val;
+  else delete notes[idx];
+  try { localStorage.setItem("mq-notes", JSON.stringify(notes)); } catch {}
+  const el = document.querySelector("#note-status");
+  if (el) el.textContent = val.trim() ? "Saved" : "";
+}
+
 function renderTopic() {
   const t = topics[ti];
   const q = t.questions[qi];
@@ -695,6 +705,12 @@ function renderTopic() {
 
     ${ti === 2 ? renderKmapBox() : ""}
     ${ti === 6 ? renderRecBox() : ""}
+
+    <details class="box mock" ${notes[ti] ? "open" : ""}>
+      <summary>${ICONS.fileText}<span>My notes ${notes[ti] ? "· saved" : ""}</span></summary>
+      <textarea class="notes-area" placeholder="Jot down formulas, hints, or common mistakes for this topic" oninput="saveTopicNote(${ti}, this.value)">${safe(notes[ti] || "")}</textarea>
+      <div class="muted" id="note-status" style="margin-top:6px;min-height:18px;font-size:12px"></div>
+    </details>
 
     <div class="bar" style="margin-top:32px">
       <h2>Practice</h2>
@@ -1071,7 +1087,7 @@ function setDataStatus(msg) {
 }
 
 function exportProgress() {
-  const payload = JSON.stringify({ progress, awarded, srs, xp, exportedAt: new Date().toISOString() }, null, 2);
+  const payload = JSON.stringify({ progress, awarded, srs, notes, xp, exportedAt: new Date().toISOString() }, null, 2);
   const blob = new Blob([payload], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -1101,6 +1117,7 @@ function importProgress(event) {
       progress = data.progress;
       awarded = data.awarded && typeof data.awarded === "object" && !Array.isArray(data.awarded) ? data.awarded : {};
       srs = data.srs && typeof data.srs === "object" && !Array.isArray(data.srs) ? data.srs : {};
+      notes = data.notes && typeof data.notes === "object" && !Array.isArray(data.notes) ? data.notes : {};
       xp = Number.isFinite(Number(data.xp)) ? Math.max(0, Number(data.xp)) : 0;
       save();
       if (mode === "home") renderHome();
@@ -1134,6 +1151,7 @@ function resetProgress() {
   progress = {};
   awarded = {};
   srs = {};
+  notes = {};
   xp = 0;
   save();
   if (mode === "home") renderHome();
