@@ -134,7 +134,7 @@ function fmtMath(html) {
       if (part.startsWith("<")) return part;
       return part
         .replace(/\^\(([^)]+)\)/g, "<sup>$1</sup>")
-        .replace(/\^([−\-]?[0-9a-zA-Z]+)/g, "<sup>$1</sup>");
+        .replace(/\^([−\-]?(?:\d+|[a-z]))/g, "<sup>$1</sup>");
     })
     .join("");
 }
